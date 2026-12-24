@@ -189,7 +189,8 @@
   /* embroidered artwork */
   .toran{width:calc(100% + 44px);margin:0 -22px;display:block}
   .hero{padding-top:0}
-  .hero-art{width:calc(100% + 44px);max-width:none;margin:-54px -22px 0;
+  .hero-scene{position:relative;width:calc(100% + 44px);margin:-54px -22px 0}
+  .hero-art{width:100%;max-width:none;margin:0;
     -webkit-mask:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%);mask:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%)}
   .event img.icon{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:-6px auto 8px;
     box-shadow:0 0 0 3px var(--pearl),0 0 0 4px var(--gold-soft),0 8px 18px rgba(94,47,54,.15)}
@@ -317,7 +318,28 @@
   .scroll-cue{display:block;position:relative;z-index:1;text-indent:.22em;margin:36px auto 0;font-size:.72rem;color:var(--ink-soft);text-decoration:none;cursor:pointer}
   @media (min-width:700px){.scroll-cue{margin-top:40px}}
   .scroll-cue span{display:block;margin:8px auto 0;width:2px;height:30px;border-radius:2px;background:linear-gradient(#8a6436,#b48a5a 55%,rgba(180,138,90,0));box-shadow:0 0 4px rgba(180,138,90,.35);animation:drip 2s infinite}
-  .hero-art{transform:translateX(-0.65%)}
+  .hero-scene{transform:translateX(-0.65%)}
+  /* pigeons at the Darwaza: sit until the page is scrolled, then fly off */
+  .pigeons{position:absolute;inset:0;pointer-events:none}
+  .pigeon{position:absolute;display:block}
+  .pigeon img{display:block;width:100%;height:auto;max-width:none}
+  .pigeon .pg-sit,.pigeon .pg-body,.pg-fly{position:absolute;left:0;top:0;width:100%}
+  .pg-fly{height:100%;visibility:hidden}
+  .pigeon.flying{will-change:transform,opacity;z-index:2}
+  .pigeon.flying .pg-sit,.pigeon.gone .pg-sit{visibility:hidden}
+  .pigeon.flying .pg-fly{visibility:visible}
+  .pg-w{position:absolute;left:var(--sx);top:var(--sy);width:var(--ww)}
+  .pg-w img{transform-origin:74.7% 88%;margin:-99.7% 0 0 -74.7%}
+  .pg-w.l{transform:scaleX(-1)} .pg-w.l img{margin-left:-74.7%}
+  .pg-w.l{transform-origin:0 0}
+  .pg-w.far img{filter:brightness(.8)}
+  .flying .near img{animation:flap-n var(--f,.24s) ease-in-out infinite alternate}
+  .flying .far img{animation:flap-f var(--f,.24s) ease-in-out infinite alternate}
+  .flying .pg-body{animation:pg-bob var(--f,.24s) ease-in-out infinite alternate}
+  @keyframes flap-n{from{transform:rotate(6deg) scaleY(1)}to{transform:rotate(-20deg) scaleY(-.72)}}
+  @keyframes flap-f{from{transform:rotate(30deg) scale(.94,.96)}to{transform:rotate(2deg) scale(.94,-.62)}}
+  @keyframes pg-bob{from{transform:translateY(3%)}to{transform:translateY(-4%)}}
+  @media (max-width:700px){main{overflow-x:clip}}
   .toran-wrap{position:relative;width:calc(100% + 44px);margin:0 -22px}
   .toran-wrap .toran{width:100%;margin:0}
   .sym{position:absolute;top:30%;transform:translate(-50%,-50%);font-family:"Tiro Devanagari Sanskrit",serif;line-height:1;font-size:clamp(.78rem,4vw,1.2rem);color:#a87c4c;opacity:.7;pointer-events:none}
@@ -425,7 +447,14 @@
 
     <a class="scroll-cue caps" href="#" id="scroll-cue" aria-label="Scroll down to explore the invitation">Scroll<span></span></a>
 
-    <img class="art hero-art" src="img/rumi-darwaza.jpg" alt="Embroidered Rumi Darwaza, Lucknow">
+    <div class="hero-scene" id="hero-scene"><img class="art hero-art" src="img/rumi-darwaza-plaza.jpg" alt="Embroidered Rumi Darwaza, Lucknow, with pigeons that fly away as you scroll">
+      <div class="pigeons" aria-hidden="true">
+      <span class="pigeon" data-dir="1" style="left:39.648%;top:72.493%;width:10.938%;height:5.051%;--sx:61.9%;--sy:40.9%;--ww:71.4%"><img class="pg-sit" src="img/pigeon-a.webp" alt=""><span class="pg-fly"><span class="pg-w far"><img src="img/pigeon-wing-a.webp" alt=""></span><img class="pg-body" src="img/pigeon-a-fly.webp" alt=""><span class="pg-w near"><img src="img/pigeon-wing-a.webp" alt=""></span></span></span>
+      <span class="pigeon" data-dir="-1" style="left:52.409%;top:72.529%;width:9.961%;height:5.087%;--sx:34.8%;--sy:40.9%;--ww:78.4%"><img class="pg-sit" src="img/pigeon-b.webp" alt=""><span class="pg-fly"><span class="pg-w far l"><img src="img/pigeon-wing-b.webp" alt=""></span><img class="pg-body" src="img/pigeon-b-fly.webp" alt=""><span class="pg-w near l"><img src="img/pigeon-wing-b.webp" alt=""></span></span></span>
+      <span class="pigeon" data-dir="1" style="left:26.758%;top:84.847%;width:10.872%;height:5.196%;--sx:62.8%;--sy:34.7%;--ww:71.9%"><img class="pg-sit" src="img/pigeon-d.webp" alt=""><span class="pg-fly"><span class="pg-w far"><img src="img/pigeon-wing-g.webp" alt=""></span><img class="pg-body" src="img/pigeon-d-fly.webp" alt=""><span class="pg-w near"><img src="img/pigeon-wing-g.webp" alt=""></span></span></span>
+      <span class="pigeon" data-dir="1" style="left:33.268%;top:82.304%;width:12.630%;height:5.160%;--sx:65.6%;--sy:37.3%;--ww:61.9%"><img class="pg-sit" src="img/pigeon-c.webp" alt=""><span class="pg-fly"><span class="pg-w far"><img src="img/pigeon-wing-g.webp" alt=""></span><img class="pg-body" src="img/pigeon-c-fly.webp" alt=""><span class="pg-w near"><img src="img/pigeon-wing-g.webp" alt=""></span></span></span>
+      <span class="pigeon" data-dir="-1" style="left:59.180%;top:83.757%;width:12.240%;height:5.959%;--sx:33.3%;--sy:39.7%;--ww:63.8%"><img class="pg-sit" src="img/pigeon-e.webp" alt=""><span class="pg-fly"><span class="pg-w far l"><img src="img/pigeon-wing-g.webp" alt=""></span><img class="pg-body" src="img/pigeon-e-fly.webp" alt=""><span class="pg-w near l"><img src="img/pigeon-wing-g.webp" alt=""></span></span></span>
+      </div></div>
   </section>
 
   <!-- ================= WELCOME ================= -->
@@ -955,6 +984,37 @@
     if(document.body.classList.contains('curtains-gone')) show();
   })();
 
+
+  /* pigeons take off one by one as the visitor scrolls down past them */
+  (function(){
+    const scene=document.getElementById('hero-scene'); if(!scene||!Element.prototype.animate) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const at=[.60,.55,.67,.74,.71], birds=[...scene.querySelectorAll('.pigeon')].map((el,i)=>({el,at:at[i],dir:+el.dataset.dir,y:parseFloat(el.style.top)/100,st:'sit',i}));
+    const sit=b=>{ if(b.an) b.an.cancel(); clearTimeout(b.tm); b.an=null; b.st='sit'; b.el.classList.remove('flying','gone'); };
+    const gone=b=>{ b.st='gone'; b.el.classList.remove('flying'); b.el.classList.add('gone'); };
+    function fly(b){
+      b.st='fly'; const r=Math.random;
+      b.tm=setTimeout(()=>{
+        const w=scene.clientWidth, d=b.dir, X=w*(.72+r()*.22), Y=w*(.62+r()*.3), sc=1.3+r()*.25, k=[];
+        b.el.style.setProperty('--f',(.13+r()*.03).toFixed(3)+'s'); b.el.classList.add('flying');
+        for(let n=0;n<=16;n++){ const t=n/16, x=Math.pow(t,1.55), y=1-Math.pow(1-t,1.35);
+          k.push({transform:`translate(${(d*X*x).toFixed(1)}px,${(-Y*y+Math.sin(t*9+b.i)*w*.012*t).toFixed(1)}px) rotate(${(-d*(26*(1-t)*Math.min(1,t*7)+4)).toFixed(1)}deg) scale(${(1+(sc-1)*t).toFixed(3)})`,opacity:t>.86?Math.max(0,(1-t)/.14):1}); }
+        k[0].transform='translate(0,0) rotate(0deg) scale(1)';
+        b.an=b.el.animate(k,{duration:2300+r()*600,easing:'linear',fill:'forwards'});
+        b.an.onfinish=()=>{ gone(b); if(b.an){ b.an.cancel(); b.an=null; } };
+      }, r()*160);
+    }
+    let last=window.scrollY, raf=0;
+    function step(first){
+      raf=0; const y=window.scrollY, down=y>last+1; last=y;
+      const q=scene.getBoundingClientRect(), vh=window.innerHeight;
+      birds.forEach(b=>{ const p=(q.top+b.y*q.height)/vh;
+        if(b.st==='sit'){ if(p<-.08) gone(b); else if(!first&&down&&y>30&&p<b.at) fly(b); }
+        else if(p>1.03||y<8) sit(b); });
+    }
+    step(true); window.addEventListener('load',()=>step(true));
+    window.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>step(false)); },{passive:true});
+  })();
 </script>
 </body>
 </html>
