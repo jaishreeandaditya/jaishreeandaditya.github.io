@@ -194,8 +194,17 @@
     -webkit-mask:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%);mask:linear-gradient(to bottom,transparent 0,#000 8%,#000 88%,transparent 100%)}
   .event img.icon{width:150px;height:150px;border-radius:50%;object-fit:cover;display:block;margin:-6px auto 8px;
     box-shadow:0 0 0 3px var(--pearl),0 0 0 4px var(--gold-soft),0 8px 18px rgba(94,47,54,.15)}
+  /* turning mirror ball on the Sangeet icon */
+  .icon-live{position:relative;width:150px;height:150px;margin:-6px auto 8px}
+  .event .icon-live img.icon{margin:0}
+  canvas.ball,canvas.live{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;display:block}
+  .tl .dot{position:relative}
   .dress-art{padding:0;background:none}
   .dress-art img{width:100%;max-width:none;display:block}
+  /* dress-code pictures: hanging strings, stems and sparkles that react to the scroll */
+  .dress-live{position:relative;overflow:hidden}
+  .dress-live canvas,.dress-live .cloth{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .dress-live canvas{pointer-events:none}
   .arch-wrap img{width:100%;display:block;border-radius:180px 180px 16px 16px;box-shadow:0 16px 36px rgba(94,47,54,.12)}
   .arch-text{inset:44% 24% 14%}
   .arch-text p{font-size:1.12rem}
@@ -504,7 +513,7 @@
     <h2 class="reveal">Events</h2>
 
     <div class="event reveal">
-      <img class="icon" src="img/icon-sangeet.jpg" alt="Dholak and ghungroo">
+      <div class="icon-live"><img class="icon" src="img/icon-sangeet.jpg" alt="Engagement rings under a turning mirror ball"><canvas class="ball" width="450" height="450" aria-hidden="true"></canvas></div>
       <h3>Engagement &amp; Sangeet</h3>
       <div class="when">WEDNESDAY · 10 MARCH 2027</div>
       <div class="time">7 PM onwards</div>
@@ -517,7 +526,7 @@
     </div>
 
     <div class="event reveal">
-      <img class="icon" src="img/icon-haldi.jpg" alt="Bowl of haldi">
+      <div class="icon-live"><img class="icon" src="img/icon-haldi.jpg" alt="Bowl of haldi being mixed"><canvas class="live" data-k="haldi" width="450" height="450" aria-hidden="true"></canvas></div>
       <h3>Haldi</h3>
       <div class="when">THURSDAY · 11 MARCH 2027</div>
       <div class="time">9 AM onwards</div>
@@ -530,7 +539,7 @@
     </div>
 
     <div class="event reveal">
-      <img class="icon" src="img/icon-wedding.jpg" alt="Mandap with kalash">
+      <div class="icon-live"><img class="icon" src="img/icon-wedding.jpg" alt="Mandap with kalash and swaying flowers"><canvas class="live" data-k="wedding" width="450" height="450" aria-hidden="true"></canvas></div>
       <h3>Wedding</h3>
       <div class="when">THURSDAY · 11 MARCH 2027</div>
       <div class="time">5 PM onwards</div>
@@ -551,7 +560,7 @@
 
     <div class="dress reveal">
       <div class="dress-art">
-        <img src="img/dress-sangeet.jpg" alt="Engagement and Sangeet dress code: Indo-western cocktail glam">
+        <div class="dress-live" data-k="sangeet"><img src="img/dress-sangeet.jpg" alt="Engagement and Sangeet dress code: Indo-western cocktail glam"><canvas width="720" height="964" aria-hidden="true"></canvas></div>
       </div>
       <div class="dress-body">
         <div class="caps">Engagement &amp; Sangeet · 10 March</div>
@@ -562,7 +571,7 @@
 
     <div class="dress reveal">
       <div class="dress-art">
-        <img src="img/dress-haldi.jpg" alt="Haldi dress code: green, white, pink and lavender">
+        <div class="dress-live" data-k="haldi"><img src="img/dress-haldi.jpg" alt="Haldi dress code: green, white, pink and lavender"><canvas width="720" height="964" aria-hidden="true"></canvas></div>
       </div>
       <div class="dress-body">
         <div class="caps">Haldi · 11 March</div>
@@ -580,7 +589,7 @@
 
     <div class="dress reveal">
       <div class="dress-art">
-        <img src="img/dress-wedding.jpg" alt="Wedding dress code: royal Indian ethnic wear">
+        <div class="dress-live" data-k="wedding"><img src="img/dress-wedding.jpg" alt="Wedding dress code: royal Indian ethnic wear"><canvas width="720" height="964" aria-hidden="true"></canvas></div>
       </div>
       <div class="dress-body">
         <div class="caps">Wedding · 11 March</div>
@@ -598,11 +607,11 @@
     <h2>Timeline</h2>
     <div class="timeline">
       <div class="tl">
-        <div class="dot"><img src="img/icon-sangeet.jpg" alt=""></div>
+        <div class="dot"><img src="img/icon-sangeet.jpg" alt=""><canvas class="ball" width="200" height="200" aria-hidden="true"></canvas></div>
         <div><div class="t">WED 10 MARCH · 7 PM</div><div class="n">Engagement &amp; Sangeet</div><div class="d">Rings, music &amp; dance</div></div>
       </div>
       <div class="tl">
-        <div class="dot"><img src="img/icon-haldi.jpg" alt=""></div>
+        <div class="dot"><img src="img/icon-haldi.jpg" alt=""><canvas class="live" data-k="haldi" width="200" height="200" aria-hidden="true"></canvas></div>
         <div><div class="t">THU 11 MARCH · 9 AM</div><div class="n">Haldi</div><div class="d">Turmeric, laughter &amp; blessings</div></div>
       </div>
       <div class="tl">
@@ -985,12 +994,11 @@
   })();
 
 
-  /* pigeons take off one by one as the visitor scrolls down past them */
+  /* pigeons take off one by one as the visitor scrolls down past them; once flown they stay away until the page is refreshed */
   (function(){
     const scene=document.getElementById('hero-scene'); if(!scene||!Element.prototype.animate) return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const at=[.60,.55,.67,.74,.71], birds=[...scene.querySelectorAll('.pigeon')].map((el,i)=>({el,at:at[i],dir:+el.dataset.dir,y:parseFloat(el.style.top)/100,st:'sit',i}));
-    const sit=b=>{ if(b.an) b.an.cancel(); clearTimeout(b.tm); b.an=null; b.st='sit'; b.el.classList.remove('flying','gone'); };
     const gone=b=>{ b.st='gone'; b.el.classList.remove('flying'); b.el.classList.add('gone'); };
     function fly(b){
       b.st='fly'; const r=Math.random;
@@ -1009,11 +1017,165 @@
       raf=0; const y=window.scrollY, down=y>last+1; last=y;
       const q=scene.getBoundingClientRect(), vh=window.innerHeight;
       birds.forEach(b=>{ const p=(q.top+b.y*q.height)/vh;
-        if(b.st==='sit'){ if(p<-.08) gone(b); else if(!first&&down&&y>30&&p<b.at) fly(b); }
-        else if(p>1.03||y<8) sit(b); });
+        if(b.st==='sit'&&!first&&down&&y>30&&p<b.at&&(p>-.12||b.p>=b.at)) fly(b);
+        b.p=p; });
     }
     step(true); window.addEventListener('load',()=>step(true));
     window.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>step(false)); },{passive:true});
+  })();
+
+  /* mirror ball: tiles turn through the light and colours of the original embroidery */
+  (function(){
+    const cv=[...document.querySelectorAll('canvas.ball')]; if(!cv.length) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const E='ddbcb0e1c2b7e0c4bad8beb3d5bdb4d4c2bacdbcb4d3beb4d9bfb5d9b8addbb9aee1beb5e0c0b4dfc7bcddc9c1ddcbc3d8c3b9c9b1a4bba69bc6aea1ccb2a4c9aa9dd1b0a5dcbbb1e0c7bde0d1cbe7dedbe9e2dfe6dbd7d3bfb5bfa597bda290b89f8fb09689bc9d92d0aea3dac4bce1d4d0ece6e4ede8e6ebe6e3dfd5cfc1aea2b7a293ae9888a3887bb39588c3a093d3beb8e1d4d1ede8e5eee9e6ebe5e1dccbbfc8b8abb9a899b39b88ab8e7cb39383ba9888cdb9b3e4d9d6ede7e4e9ddd4dccec7cdbbb0c5b4a9bca898b09580aa8d77ba9985b79482c7aba1d7c5bddcd0c9dbc4b4d2baacac988fb3988ca98d7d997d69a48877c0a495b89585c7aa9bb39c92c6b5acc0a595c5a696967d739b786a9a786590735e9c806dbda393b29281c5a393bc9f92baa093ae9080bb978a98796f8a695c9474629c806ca07f6aa98674a17b69cda79ccba99bbc9b8ab49181bb9386a283788a695c927366a98e80aa8573a17a69a37a6cddb3aecda69cc4a394bea092bb988ab3978ea07f73a17d6fab8576a47b6ba17465bb9387d5a6a3d3aca7caa89ebb9b90b39487b19389af9187a580739b7061a67668c39385ca9d90', env=[]; for(let i=0;i<144;i++) env.push([0,2,4].map(o=>parseInt(E.substr(i*6+o,2),16)));
+    let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    const N=216, R=N/2-1, ROWS=15, TAU=Math.PI*2, off=document.createElement('canvas'); off.width=off.height=N;
+    const ox=off.getContext('2d'), im=ox.createImageData(N,N), D=im.data;
+    const row=[]; for(let i=0;i<ROWS;i++){ const la=(i+.5)/ROWS*Math.PI-Math.PI/2, n=Math.max(6,Math.round(32*Math.cos(la))), t=[];
+      for(let j=0;j<n;j++) t.push({a:(rnd()-.5)*.34,b:(rnd()-.5)*.34,k:rnd(),h:rnd(),c:[0,0,0]}); row.push({la,n,t,sh:rnd()}); }
+    /* where each pixel sits on the ball */
+    const px=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const X=(x-N/2+.5)/R, Y=(y-N/2+.5)/R, q=X*X+Y*Y; if(q>1) continue;
+      const Y2=Math.max(-.999,Math.min(.999,Y*(1+.16*X*X))), la=Math.asin(Y2), cw=Math.sqrt(Math.max(1e-4,1-Y*Y)), lo=Math.asin(Math.max(-1,Math.min(1,X/cw)));
+      const f=(la/Math.PI+.5)*ROWS, i=Math.min(ROWS-1,f|0); px.push({o:(y*N+x)*4,i,fv:Math.min(f-i,1-f+i),lo,z:Math.sqrt(1-q),e:Math.min(1,(1-Math.sqrt(q))*R/1.6)}); }
+    const tint=[[255,255,255],[236,205,178],[214,196,176],[150,118,100],[92,68,62],[226,226,224],[240,190,180]];
+    const L=[[-.42,-.50,.76,1],[.62,.30,.72,.8],[.15,-.72,.67,.55],[-.70,.32,.64,.5]];
+    let glints=[];
+    function tiles(rot){
+      glints=[];
+      for(const r of row){ const cl=Math.cos(r.la), sl=Math.sin(r.la);
+        for(let j=0;j<r.n;j++){ const t=r.t[j], lo=((j+.5+r.sh)/r.n*TAU+rot)%TAU, z=cl*Math.cos(lo); if(z<-.15) continue;
+          const x=cl*Math.sin(lo), nx=x+t.a, ny=sl+t.b, nz=Math.sqrt(Math.max(0,1-Math.min(1,nx*nx+ny*ny)));
+          const ex=Math.max(0,Math.min(11,((x+t.a*1.1+1)*6)|0)), ey=Math.max(0,Math.min(11,((sl+t.b*1.1+1)*6)|0)), c=env[ey*12+ex], p=tint[(t.h*7)|0], m=.5, g=.74+t.k*.56;
+          let f=0; for(const l of L){ const d=Math.max(0,nx*l[0]+ny*l[1]+nz*l[2]); f+=Math.pow(d,30)*l[3]; } f=Math.min(1,f*1.15);
+          for(let q=0;q<3;q++){ const v=(c[q]*(1-m)+p[q]*m)*g; t.c[q]=v+(255-v)*f; }
+          if(f>.6&&z>.2) glints.push([x,sl,f,t.k]); } }
+    }
+    function ball(rot){
+      tiles(rot);
+      for(const p of px){ const r=row[p.i], u=(((p.lo-rot)/TAU+2)%1)*r.n-r.sh, w=(u%r.n+r.n)%r.n, j=w|0, fu=w-j, t=r.t[j%r.n];
+        const gu=Math.min(fu,1-fu)*(32/r.n)*r.n/32, e=Math.min(1,Math.max(0,(Math.min(gu*(.72+.5*p.z),p.fv)-.055)/.05)), s=.74+.28*Math.min(1,p.z*1.7), o=p.o;
+        D[o]=(t.c[0]*e+188*(1-e))*s; D[o+1]=(t.c[1]*e+166*(1-e))*s; D[o+2]=(t.c[2]*e+158*(1-e))*s; D[o+3]=255*p.e; }
+      ox.putImageData(im,0,0);
+    }
+    const spots=[]; for(let i=0;i<22;i++) spots.push({p:i/22*TAU+rnd()*.3,y:-.15+rnd()*.62,s:.55+rnd()*.7,h:rnd()});
+    function star(g,x,y,s,a){ g.save(); g.translate(x,y); g.globalAlpha=a; const h=g.createRadialGradient(0,0,0,0,0,s*.55); h.addColorStop(0,'rgba(255,255,255,.95)'); h.addColorStop(1,'rgba(255,246,228,0)'); g.fillStyle=h; g.beginPath(); g.arc(0,0,s*.55,0,TAU); g.fill();
+      g.fillStyle='#fff'; g.beginPath(); for(let i=0;i<8;i++){ const q=i%2?s*.09:s, w=i*Math.PI/4; g[i?'lineTo':'moveTo'](Math.cos(w)*q,Math.sin(w)*q); } g.fill(); g.restore(); }
+    function paint(c,rot,ms){ const g=c.getContext('2d'), W=c.width, k=W/600, cx=376*k, cy=193.9*k, r=69.5*k; g.clearRect(0,0,W,W);
+      /* soft spots of light drifting over the fabric */
+      for(const s of spots){ const a=s.p+rot, z=Math.cos(a); if(z<=.05) continue; const x=cx+Math.sin(a)*330*k, y=cy+(s.y*430+Math.sin(a*2+s.h*6)*14)*k, d=Math.hypot(x-cx,y-cy), al=.72*Math.min(1,z*1.8)*Math.min(1,Math.max(0,(d-r)/(40*k))); if(al<=0) continue;
+        const q=15*s.s*k; g.save(); g.translate(x,y); g.rotate(Math.atan2(y-cy,x-cx)); g.scale(1.35,1); g.globalAlpha=al; const h=g.createRadialGradient(0,0,0,0,0,q); h.addColorStop(0,s.h<.5?'#fffaf0':'#fff0e6'); h.addColorStop(.55,'rgba(255,246,232,.7)'); h.addColorStop(1,'rgba(255,246,232,0)'); g.fillStyle=h; g.beginPath(); g.arc(0,0,q,0,TAU); g.fill(); g.restore(); }
+      g.imageSmoothingQuality='high'; g.drawImage(off,cx-r,cy-r,2*r,2*r);
+      glints.sort((a,b)=>b[2]-a[2]).slice(0,5).forEach(q=>{ const tw=.55+.45*Math.sin(ms/170+q[3]*20); star(g,cx+q[0]*r,cy+q[1]*r,(19+q[3]*20)*k,Math.max(0,Math.min(1,(q[2]-.6)/.35))*tw); }); }
+    const on=new Set(); let run=false, prev=0;
+    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(ms-prev<32) return; prev=ms;
+      const rot=ms/1000*.42; ball(rot); on.forEach(c=>paint(c,rot,ms)); }
+    const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; requestAnimationFrame(loop); } };
+    if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target)); go(); },{rootMargin:'60px'}); cv.forEach(c=>io.observe(c)); }
+    else { cv.forEach(c=>on.add(c)); go(); }
+    document.addEventListener('visibilitychange',go);
+  })();
+
+  /* Haldi: the two spoons stir the bowl. Wedding: the hanging flowers sway. Built from the original embroidery. */
+  (function(){
+    const cv=[...document.querySelectorAll('canvas.live')]; if(!cv.length) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const TAU=Math.PI*2, base=(document.querySelector('.icon-live img').getAttribute('src')||'').replace(/[^/]+$/,'');
+    const files={haldi:['icon-haldi-bowl.jpg','icon-haldi-parts.webp'],wedding:['icon-wedding-mandap.jpg','icon-wedding-parts.webp','icon-wedding.jpg']}, art={};
+    function load(k){ if(art[k]) return; const a=art[k]={im:[],ok:false}; let n=files[k].length; files[k].forEach((f,i)=>{ const im=new Image(); im.onload=()=>{ if(!--n) a.ok=true; }; im.src=base+f; a.im[i]=im; }); }
+    let sd=11; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647, H={"a":[0,0,110,148,336,44],"b":[112,0,148,128,364,80],"m":[262,0,270,122,170,140],"g":[0,156,24,24,25]}, P=[["s0",194,175,41,157,213.3,174.7],["s1",223,175,41,122,243.3,174.7],["s2",257,175,29,87,271.3,174.7],["s3",283,175,39,74,302.0,174.7],["s4",317,175,28,99,331.3,174.7],["s5",332,175,28,75,345.3,174.7],["s6",347,175,41,123,367.3,174.7],["s7",375,175,41,158,395.3,174.7],["o0",123,184,30,84,138.0,186.7],["o1",455,184,31,84,470.0,186.7],["v0",9,137,60,151,52.0,136.7],["v1",545,137,52,151,554.7,136.7]];
+    const grains=[]; for(let i=0;i<150;i++) grains.push({r:Math.sqrt(rnd())*1.02,a:rnd()*TAU,s:1.0+rnd()*.3,g:i%75}); 
+    const mk=(w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; };
+    const HC=[305,203,122,45];
+    const spoon=(t,p)=>{ const a=t*2.3+p; return [Math.cos(a),Math.sin(a)]; };
+    function grain(g,im,n,x,y,s){ g.drawImage(im,(n%25)*24,156+((n/25)|0)*24,24,24,x-12*s,y-12*s,24*s,24*s); }
+    function haldi(c,t){ const g=c.getContext('2d'), k=c.width/600, [bowl,pt]=art.haldi.im, m=H.m;
+      const o=c._o||(c._o=mk(Math.ceil(m[2]*k),Math.ceil(m[3]*k))), q=o.getContext('2d');
+      const A=spoon(t,0), B=spoon(t,.55), ta=[329+27*A[0],192+9.5*A[1]], tb=[361+23*B[0],204+8*B[1]];
+      q.setTransform(1,0,0,1,0,0); q.globalCompositeOperation='source-over'; q.clearRect(0,0,o.width,o.height); q.setTransform(k,0,0,k,-m[4]*k,-m[5]*k);
+      const L=grains.map(p=>{ const a=p.a+t*(.95-.45*p.r); return [HC[0]+Math.cos(a)*p.r*HC[2],HC[1]+Math.sin(a)*p.r*HC[3],p]; }).sort((a,b)=>a[1]-b[1]);
+      for(const l of L){ let x=l[0], y=l[1], up=0; for(const e of [ta,tb]){ const dx=x-e[0], dy=(y-e[1])*2.4, d=Math.hypot(dx,dy); if(d<30){ const f=1-d/30; x+=dx/(d+4)*f*7; y+=dy/(d+4)*f*3; up+=f; } } grain(q,pt,l[2].g,x,y-up*2.5,l[2].s+up*.12); }
+      for(const e of [ta,tb]){ const h=q.createRadialGradient(e[0],e[1],0,e[0],e[1],13); h.addColorStop(0,'rgba(110,48,0,.55)'); h.addColorStop(1,'rgba(110,48,0,0)'); q.save(); q.translate(e[0],e[1]); q.scale(1.25,.6); q.translate(-e[0],-e[1]); q.fillStyle=h; q.fillRect(e[0]-14,e[1]-14,28,28); q.restore(); }
+      q.setTransform(1,0,0,1,0,0); q.globalCompositeOperation='destination-in'; q.drawImage(pt,m[0],m[1],m[2],m[3],0,0,m[2]*k,m[3]*k);
+      g.setTransform(1,0,0,1,0,0); g.imageSmoothingQuality='high'; g.drawImage(bowl,0,0,c.width,c.height); g.drawImage(o,m[4]*k,m[5]*k);
+      [[H.a,ta,[349,184],A],[H.b,tb,[375,201],B]].forEach(([s,e,tip,v],i)=>{ const dx=e[0]-tip[0], r=(-dx*.30-3+v[1]*2)*Math.PI/180;
+        g.setTransform(k,0,0,k,0,0); g.translate(e[0],e[1]+2); g.rotate(r); g.shadowColor='rgba(94,47,54,.35)'; g.shadowBlur=5*k; g.shadowOffsetX=3*k; g.shadowOffsetY=4*k; g.drawImage(pt,s[0],s[1],s[2],s[3],s[4]-tip[0],s[5]-tip[1],s[2],s[3]); g.shadowColor='transparent';
+        g.setTransform(k,0,0,k,0,0); for(let n=0;n<5;n++) grain(g,pt,(n*13+i*7)%75,e[0]-10+n*5,e[1]+4+(n%2)*2.5,.62); });
+    }
+    const CL=[[104,80,88,66,0],[291,71,98,54,1.7],[490,80,95,66,3.1],[84,497,70,60,4.2],[519,497,68,60,5.4]];
+    let clip=null;
+    function clusters(){ const im=art.wedding.im[2]; clip=CL.map(e=>{ const S=1, w=e[2]*2, h=e[3]*2, c=mk(w,h), g=c.getContext('2d'); g.save(); g.translate(w/2,h/2); g.scale(e[2],e[3]); const r=g.createRadialGradient(0,0,.80,0,0,1); r.addColorStop(0,'#000'); r.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=r; g.beginPath(); g.arc(0,0,1,0,TAU); g.fill(); g.restore(); g.globalCompositeOperation='source-in'; g.drawImage(im,-(e[0]-w/2),-(e[1]-h/2),600,600); return c; }); }
+    function wedding(c,t){ const g=c.getContext('2d'), k=c.width/600, [pl,pt]=art.wedding.im; if(!clip) clusters();
+      g.setTransform(1,0,0,1,0,0); g.imageSmoothingQuality='high'; g.drawImage(pl,0,0,c.width,c.height);
+      const gust=.75+.25*Math.sin(t*.55);
+      P.forEach((p,i)=>{ const v=p[0][0]==='v', a=(Math.sin(t*1.75-p[1]*.0075)+.28*Math.sin(t*3.1+i*1.3))*gust*(v?3.2:4.6)*(v&&p[1]>300?1:1)*Math.PI/180;
+        g.setTransform(k,0,0,k,0,0); g.translate(p[5],p[6]); g.rotate(a); g.drawImage(pt,p[1],p[2],p[3],p[4],p[1]-p[5],p[2]-p[6],p[3],p[4]); });
+      CL.forEach((e,i)=>{ const a=Math.sin(t*1.5+e[4])*gust*1.7*Math.PI/180, x=Math.sin(t*1.5+e[4]+.5)*2.6*gust; g.setTransform(k,0,0,k,0,0); g.translate(e[0]+x,e[1]); g.rotate(a); g.drawImage(clip[i],-e[2],-e[3]); });
+    }
+    const draw={haldi,wedding}, on=new Set(); let run=false, prev=0;
+    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(ms-prev<30) return; prev=ms; on.forEach(c=>{ const k=c.dataset.k; if(art[k]&&art[k].ok) draw[k](c,ms/1000); }); }
+    const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; requestAnimationFrame(loop); } }, add=c=>{ load(c.dataset.k); on.add(c); };
+    if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?add(e.target):on.delete(e.target)); go(); },{rootMargin:'160px'}); cv.forEach(c=>io.observe(c)); }
+    else { cv.forEach(add); go(); }
+    document.addEventListener('visibilitychange',go);
+  })();
+
+  /* Dress code: strings, flowers and tassels hang from real chains. Scroll down and they lift, scroll up and they are pulled
+     straight, stop and they swing back. Faster scrolling moves them more. Sparkles behind the couple twinkle. */
+  (function(){
+    const box=[...document.querySelectorAll('.dress-live')]; if(!box.length) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const DATA={"sangeet":{"p":[["r",83.0,112.0,0,45,376,62,111],["r",60.0,172.0,49,47,461,37,171],["r",726.0,118.0,100,50,375,704,117],["r",748.5,172.0,154,48,458,727,171]],"s":[[604,163,0],[270,168,0],[638,170,0],[257,187,0],[650,187,0],[592,199,0],[684,208,0],[644,211,0],[255,217,0],[232,215,0],[587,222,0],[616,223,0],[248,246,0],[217,249,0],[687,250,0],[200,264,0],[640,276,0],[678,283,0],[702,290,0],[647,301,0],[185,310,0],[671,313,0],[255,318,0],[166,318,0],[211,320,0],[701,322,0],[234,327,0],[683,331,0],[661,337,0],[638,337,0],[254,348,0],[704,343,0],[676,349,0],[695,355,0],[143,353,0],[174,358,0],[712,362,0],[141,368,0],[247,369,0],[231,373,0],[686,370,0],[650,374,0],[705,378,0],[178,380,0],[215,381,0],[679,380,0],[711,382,0],[197,382,0],[692,382,0],[669,386,0],[687,394,0],[195,400,0],[169,399,0],[660,398,0],[708,399,0],[159,401,0],[151,407,0],[180,406,0],[657,411,0],[204,411,0],[705,416,0],[168,419,0],[197,415,0],[210,423,0],[132,422,0],[155,421,0],[184,425,0],[647,428,0],[112,426,0],[125,430,0],[177,431,0],[161,434,0],[142,438,0],[123,440,0],[111,441,0],[657,448,0],[194,452,0],[111,455,0],[186,465,0],[680,461,0],[146,464,0],[696,475,0],[106,477,0],[150,483,0],[711,486,0],[167,495,0],[226,498,0],[200,502,0],[139,500,0],[168,510,0],[188,519,0],[215,524,0],[157,524,0],[634,533,0],[658,532,0],[687,535,0],[191,540,0],[207,533,0],[211,546,0],[712,539,0],[177,554,0],[625,569,0],[681,570,0],[168,575,0],[205,579,0],[638,584,0],[122,597,0],[150,600,0],[625,594,0],[632,599,0],[686,602,0],[167,610,0],[621,619,0],[176,629,0],[685,628,0],[164,648,0],[632,653,0],[184,655,0],[662,654,0],[629,666,0],[648,673,0],[171,681,0],[634,682,0],[621,685,0],[631,698,0],[625,712,0],[238,277,1],[215,358,1],[228,456,1],[89,510,1],[133,544,1],[193,616,1],[57,648,1],[659,245,1],[625,192,1],[657,362,1],[680,429,1],[631,456,1],[664,495,1],[723,519,1],[656,613,1],[756,649,1]]},"haldi":{"p":[["r",104.0,171.0,0,87,291,58,170],["r",150.0,167.0,91,50,257,126,166],["r",203.0,150.0,145,53,194,180,149],["r",626.0,153.0,202,49,211,602,152],["r",673.0,171.0,255,52,260,647,170],["r",709.0,189.0,311,82,284,676,188],["s",85.0,868.0,397,105,220,41,649],["s",678.0,868.0,506,150,236,599,633]],"s":[]},"wedding":{"p":[["r",80.0,226.0,0,102,362,32,225],["r",731.0,221.0,106,91,368,686,220],["r",146.0,148.0,201,73,361,110,147],["r",672.0,144.0,278,71,367,645,143],["r",178.0,146.0,353,38,231,161,145],["r",218.0,146.0,395,37,149,201,145],["r",316.0,103.0,436,35,89,300,102],["r",595.0,147.0,475,37,119,577,146],["r",636.0,139.0,516,36,196,620,138],["s",69.0,882.0,556,92,222,25,661],["s",733.0,882.0,652,94,218,687,665]],"s":[[248,214,1],[216,327,1],[106,426,1],[55,447,1],[106,523,1],[616,276,1],[705,424,1],[755,429,1],[754,485,1],[703,518,1]]}}, TAU=Math.PI*2, G=2600, r=Math.random;
+    const base=box[0].querySelector('img').getAttribute('src').replace(/[^/]+$/,'');
+    const star=document.createElement('canvas'); star.width=star.height=96; (function(){ const g=star.getContext('2d'); g.translate(48,48);
+      let h=g.createRadialGradient(0,0,0,0,0,30); h.addColorStop(0,'rgba(255,255,255,.95)'); h.addColorStop(.3,'rgba(255,240,205,.55)'); h.addColorStop(1,'rgba(255,226,170,0)'); g.fillStyle=h; g.beginPath(); g.arc(0,0,30,0,TAU); g.fill();
+      g.fillStyle='#fff'; [[47,3.4,0],[24,2.6,Math.PI/4]].forEach(([l,w,a])=>{ for(let i=0;i<4;i++){ g.save(); g.rotate(a+i*Math.PI/2); g.beginPath(); g.moveTo(0,-w); g.quadraticCurveTo(l*.22,-w*.35,l,0); g.quadraticCurveTo(l*.22,w*.35,0,w); g.fill(); g.restore(); } }); })();
+    function make(el){ const d=DATA[el.dataset.k], o={el,cv:el.querySelector('canvas'),ok:false,ropes:[],stems:[],sp:[]};
+      d.p.forEach((p,i)=>{ const [k,ax,ay,sx,sy_w,h,bx,by]=p, w=sy_w;
+        if(k==='r'){ const top=ay-by, L=h-top-6, n=Math.max(5,Math.round(L/24)), q=[]; for(let j=0;j<=n;j++) q.push({x:ax,y:ay+L*j/n,px:ax,py:ay+L*j/n});
+          o.ropes.push({ax,ay,sx,w,h,bx,top,L,n,seg:L/n,q,side:ax<400?-1:1,f:r()*TAU,m:.85+r()*.3}); }
+        else o.stems.push({ax,ay,sx,w,h,bx,by,x:0,vx:0,s:0,vs:0,side:ax<400?-1:1,f:r()*TAU}); });
+      d.s.forEach(e=>o.sp.push({x:e[0],y:e[1],b:e[2],t:r(),d:(e[2]?1/(1.7+r()*2.2):1/(1.4+r()*3)),z:.75+r()*.5})); return o; }
+    const all=box.map(make), on=new Set();
+    function load(o){ if(o.ld) return; o.ld=1; const a=new Image(), b=new Image(), k=o.el.dataset.k; let n=2; const f=()=>{ if(--n) return; a.className='cloth'; a.alt=''; draw(o,0); o.el.insertBefore(a,o.cv); o.ok=true; };
+      a.onload=f; b.onload=f; a.src=base+'dress-'+k+'-cloth.jpg'; b.src=base+'dress-'+k+'-parts.webp'; o.pt=b; }
+    /* v = scroll speed in px per ms, + is down */
+    let v=0, lastY=window.scrollY, lift=0, amt=0;
+    function sim(o,dt,t){
+      const gy=G*(1-lift);
+      for(const p of o.ropes){ const q=p.q, wind=Math.sin(t*1.15+p.f)*.035+Math.sin(t*2.3+p.f*2)*.016;
+        for(let j=1;j<=p.n;j++){ const e=q[j], u=j/p.n, fl=Math.sin(t*7.5+p.f+j*.55)*amt*.34, ax=G*(wind+p.side*amt*.27+fl)*p.m*(.55+.45*u), vx=(e.x-e.px)*.988, vy=(e.y-e.py)*.988;
+          e.px=e.x; e.py=e.y; e.x+=vx+ax*dt*dt; e.y+=vy+gy*p.m*dt*dt; }
+        for(let it=0;it<5;it++){ q[0].x=p.ax; q[0].y=p.ay;
+          for(let j=1;j<=p.n;j++){ const a=q[j-1], b=q[j], dx=b.x-a.x, dy=b.y-a.y, l=Math.hypot(dx,dy)||1, c=(l-p.seg)/l; if(j===1){ b.x-=dx*c; b.y-=dy*c; } else { a.x+=dx*c*.5; a.y+=dy*c*.5; b.x-=dx*c*.5; b.y-=dy*c*.5; } }
+          for(let j=2;j<=p.n;j++){ const a=q[j-2], b=q[j], dx=b.x-a.x, dy=b.y-a.y, l=Math.hypot(dx,dy)||1, m=p.seg*1.86; if(l<m){ const c=(l-m)/l*.28; if(j>2){ a.x+=dx*c*.5; a.y+=dy*c*.5; } b.x-=dx*c*.5; b.y-=dy*c*.5; } } }
+        q[0].x=p.ax; q[0].y=p.ay; }
+      for(const p of o.stems){ const w=Math.sin(t*1.2+p.f)*.16+p.side*amt*1.0+Math.sin(t*8+p.f)*amt*.45; p.vx+=((w-p.x)*46-p.vx*3.4)*dt; p.x+=p.vx*dt; p.vs+=((Math.max(-.6,Math.min(1,lift))*.10-p.s)*70-p.vs*5)*dt; p.s+=p.vs*dt; }
+    }
+    function draw(o,t,dt){ const g=o.cv.getContext('2d'), K=o.cv.width/800, im=o.pt; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,o.cv.width,o.cv.height);
+      /* sparkles */
+      for(const e of o.sp){ e.t+=(dt||0)*e.d*(1+amt*2.5); if(e.t>1){ e.t-=1; e.d=e.b?1/(1.7+r()*2.2):1/(1.4+r()*3); } const c=Math.sin(e.t*Math.PI), a=Math.pow(c,e.b?3:9); if(a<.03) continue; const z=(e.b?58:25)*e.z*(.45+.55*a);
+        g.setTransform(K,0,0,K,e.x*K,e.y*K); g.rotate(e.b?(e.t-.5)*.5:0); g.globalAlpha=a; g.drawImage(star,-z/2,-z/2,z,z); }
+      g.globalAlpha=1;
+      for(const p of o.stems){ const sr=step>10?8:6, N=Math.ceil(p.h/sr), k=1+p.s; for(let i=0;i<N;i++){ const y=i*sr, u=1-y/p.h, h=Math.min(sr+1,p.h-y), dx=p.x*30*Math.pow(u,1.6), Y=p.ay-(p.ay-p.by-y)*k-Math.abs(dx)*u*.12; g.setTransform(K,0,0,K,0,0); g.drawImage(im,p.sx,y,p.w,h,p.bx+dx,Y,p.w,h*k+.6); } }
+      for(const p of o.ropes){ const q=p.q, A=[]; for(let j=0;j<p.n;j++) A.push(Math.atan2(q[j+1].x-q[j].x,q[j+1].y-q[j].y)); for(let j=1;j<p.n;j++){ while(A[j]-A[j-1]>Math.PI) A[j]-=TAU; while(A[j]-A[j-1]<-Math.PI) A[j]+=TAU; }
+        const st=step, N=Math.ceil(p.h/st); for(let i=0;i<N;i++){ const y=i*st, m=y+st/2-p.top, f=Math.max(0,Math.min(p.n-.001,m/p.seg)), j=f|0, c=f-j, a=q[j], b=q[j+1];
+          const an=c<.5?(j?A[j-1]+(A[j]-A[j-1])*(c+.5):A[0]):(j<p.n-1?A[j]+(A[j+1]-A[j])*(c-.5):A[j]), ex=m>p.L?m-p.L:0;
+          const X=a.x+(b.x-a.x)*c+Math.sin(an)*ex, Y=a.y+(b.y-a.y)*c+Math.cos(an)*ex+(m<0?m:0), cs=Math.cos(an), sn=Math.sin(an), h=Math.min(st+1.6,p.h-y);
+          g.setTransform(cs*K,-sn*K,sn*K,cs*K,X*K,Y*K); g.drawImage(im,p.sx,y,p.w,h,p.bx-p.ax,-st/2,p.w,h); } }
+    }
+    let run=false, prev=0, acc=0, slow=0, seen=0, step=9;
+    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop);
+      const raw=ms-prev, d=Math.min(48,raw); if(d<14) return;
+      /* slower phones: draw a lighter version so it stays smooth */
+      if(step<12&&++seen>12){ slow+=((raw>27?1:0)-slow)*.08; if(slow>.6){ step=13; all.forEach(o=>{ o.cv.width=480; o.cv.height=643; }); } } prev=ms; const y=window.scrollY, nv=(y-lastY)/Math.max(8,d); lastY=y; v+=(nv-v)*(Math.abs(nv)>Math.abs(v)?.45:.16);
+      const s=Math.min(1,Math.abs(v)/6), k=1-Math.exp(-Math.abs(v)/1.25); lift+=((v>0?1.62:-1.1)*k-lift)*.35; amt+=(k-amt)*.35;
+      acc=Math.min(.05,acc+d/1000); const h=1/120; let n=0; while(acc>=h&&n<6){ on.forEach(o=>{ if(o.ok) sim(o,h,ms/1000); }); acc-=h; n++; }
+      on.forEach(o=>{ if(o.ok) draw(o,ms/1000,d/1000); }); }
+    const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; prev=performance.now(); lastY=window.scrollY; requestAnimationFrame(loop); } };
+    if('IntersectionObserver' in window){ const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) load(all[box.indexOf(e.target)]); }),{rootMargin:'900px'}), io=new IntersectionObserver(es=>{ es.forEach(e=>{ const o=all[box.indexOf(e.target)]; e.isIntersecting?on.add(o):on.delete(o); }); go(); },{rootMargin:'80px'}); box.forEach(b=>{ near.observe(b); io.observe(b); }); }
+    else { all.forEach(o=>{ load(o); on.add(o); }); go(); }
+    document.addEventListener('visibilitychange',go);
   })();
 </script>
 </body>
