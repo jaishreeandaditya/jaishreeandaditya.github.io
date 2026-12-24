@@ -1155,7 +1155,7 @@
     function sim(o,dt,t){
       const gy=G*(1-lift);
       for(const p of o.ropes){ const q=p.q; if(p.still) continue;
-        for(let j=1;j<=p.n;j++){ const e=q[j], u=j/p.n, fl=Math.sin(t*7.5+p.f+j*.55)*amt*.17, hy=p.ay+p.L*u, ax=G*p.k*(p.side*amt*.14+fl)*p.m*(.55+.45*u)+(p.ax-e.x)*HOLD, dm=amt>.05?.988:.979, vx=(e.x-e.px)*dm, vy=(e.y-e.py)*dm;
+        for(let j=1;j<=p.n;j++){ const e=q[j], u=j/p.n, fl=Math.sin(t*7.5+p.f+j*.55)*amt*.2125, hy=p.ay+p.L*u, ax=G*p.k*(p.side*amt*.175+fl)*p.m*(.55+.45*u)+(p.ax-e.x)*HOLD, dm=amt>.05?.988:.979, vx=(e.x-e.px)*dm, vy=(e.y-e.py)*dm;
           e.px=e.x; e.py=e.y; e.x+=vx+ax*dt*dt; e.y+=vy+(gy*p.m+(hy-e.y)*HOLD)*dt*dt; }
         for(let it=0;it<5;it++){ q[0].x=p.ax; q[0].y=p.ay;
           for(let j=1;j<=p.n;j++){ const a=q[j-1], b=q[j], dx=b.x-a.x, dy=b.y-a.y, l=Math.hypot(dx,dy)||1, c=(l-p.seg)/l; if(j===1){ b.x-=dx*c; b.y-=dy*c; } else { a.x+=dx*c*.5; a.y+=dy*c*.5; b.x-=dx*c*.5; b.y-=dy*c*.5; } }
@@ -1163,7 +1163,7 @@
         q[0].x=p.ax; q[0].y=p.ay;
         /* once it has settled, rest exactly on the embroidered position */
         if(amt<.004){ let m=0; for(let j=1;j<=p.n;j++) m=Math.max(m,Math.abs(q[j].x-p.ax),Math.abs(q[j].x-q[j].px)*40); if(m<.6){ for(let j=0;j<=p.n;j++){ const e=q[j]; e.x=e.px=p.ax; e.y=e.py=p.ay+p.L*j/p.n; } p.still=true; } } }
-      for(const p of o.stems){ if(p.still) continue; const w=p.side*amt*.45+Math.sin(t*8+p.f)*amt*.18; p.vx+=((w-p.x)*46-p.vx*3.4)*dt; p.x+=p.vx*dt; p.vs+=((Math.max(-.6,Math.min(1,lift))*.05-p.s)*70-p.vs*5)*dt; p.s+=p.vs*dt; if(amt<.004&&Math.abs(p.x)<.012&&Math.abs(p.vx)<.03&&Math.abs(p.s)<.0015){ p.x=p.vx=p.s=p.vs=0; p.still=true; } }
+      for(const p of o.stems){ if(p.still) continue; const w=p.side*amt*.5625+Math.sin(t*8+p.f)*amt*.225; p.vx+=((w-p.x)*46-p.vx*3.4)*dt; p.x+=p.vx*dt; p.vs+=((Math.max(-.6,Math.min(1,lift))*.0625-p.s)*70-p.vs*5)*dt; p.s+=p.vs*dt; if(amt<.004&&Math.abs(p.x)<.012&&Math.abs(p.vx)<.03&&Math.abs(p.s)<.0015){ p.x=p.vx=p.s=p.vs=0; p.still=true; } }
     }
     function draw(o,t,dt){ const g=o.cv.getContext('2d'), K=o.cv.width/800, im=o.pt; g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,o.cv.width,o.cv.height);
       /* sparkles */
