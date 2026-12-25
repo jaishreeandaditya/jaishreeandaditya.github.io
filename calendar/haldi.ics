@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jaishree and Aditya//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:haldi-2027@jaishree-aditya-invite
+DTSTAMP:20261225T000000Z
+DTSTART:20270311T033000Z
+DTEND:20270311T063000Z
+SUMMARY:Haldi — Jaishree & Aditya
+LOCATION:Sky 11 Rooftop\, Terrace\, Holiday Inn\, Lucknow
+DESCRIPTION:Dress code: green\, white\, pink\, lavender or blue. Please d
+ o not wear yellow.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Haldi — Jaishree & Aditya
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

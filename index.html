@@ -181,7 +181,7 @@
   .choice span,.checks span{display:block;text-align:center;padding:10px 6px;border:1px solid var(--gold-soft);border-radius:30px;background:#fbf3f0;
     font-family:"Cinzel",serif;font-size:.6rem;letter-spacing:.1em;color:var(--ink-soft);cursor:pointer}
   .choice input:checked+span,.checks input:checked+span{background:var(--ink);color:var(--pearl);border-color:var(--ink)}
-  .send{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--pearl);font-family:"Cinzel",serif;
+  .send{width:100%;border:0;cursor:pointer;-webkit-appearance:none;appearance:none;display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--pearl);font-family:"Cinzel",serif;
     font-size:.72rem;letter-spacing:.18em;padding:15px 10px;border-radius:30px;margin-top:4px}
   .hint{color:#8e1f3a;font-size:1rem;min-height:0;margin-bottom:6px}
   .tiny{font-size:.9rem;color:var(--ink-soft);text-align:center;margin-top:10px;font-style:italic}
@@ -361,6 +361,7 @@
   .music-btn.muted .ic-on{display:none} .music-btn.muted .ic-off{display:block}
   .music-btn.playing{animation:mpulse 2.4s ease-in-out infinite}
   @keyframes mpulse{50%{box-shadow:0 0 0 6px rgba(180,138,90,.15),0 6px 16px rgba(94,47,54,.18)}}
+  .send.sending{opacity:.7;cursor:progress}
   .send.disabled{opacity:.45;cursor:not-allowed}
   /* optical centring: letter-spacing adds trailing space after the last letter */
   .caps{padding-left:.22em}
@@ -516,7 +517,7 @@
       <div class="icon-live"><img class="icon" src="img/icon-sangeet.jpg" alt="Engagement rings under a turning mirror ball"><canvas class="ball" width="450" height="450" aria-hidden="true"></canvas></div>
       <h3>Engagement &amp; Sangeet</h3>
       <div class="when">WEDNESDAY · 10 MARCH 2027</div>
-      <div class="time">7 PM onwards</div>
+      <div class="time">6 PM onwards</div>
       <div class="hall"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#5e2f36"/><circle cx="12" cy="9" r="2.6" fill="#fffaf5"/></svg>Sapphire Hall · Ground Floor</div>
       <div class="where">Holiday Inn, Lucknow</div>
       <div class="btns">
@@ -608,7 +609,7 @@
     <div class="timeline">
       <div class="tl">
         <div class="dot"><img src="img/icon-sangeet.jpg" alt=""><canvas class="ball" width="200" height="200" aria-hidden="true"></canvas></div>
-        <div><div class="t">WED 10 MARCH · 7 PM</div><div class="n">Engagement &amp; Sangeet</div><div class="d">Rings, music &amp; dance</div></div>
+        <div><div class="t">WED 10 MARCH · 6 PM</div><div class="n">Engagement &amp; Sangeet</div><div class="d">Rings, music &amp; dance</div></div>
       </div>
       <div class="tl">
         <div class="dot"><img src="img/icon-haldi.jpg" alt=""><canvas class="live" data-k="haldi" width="200" height="200" aria-hidden="true"></canvas></div>
@@ -668,7 +669,8 @@
       </div>
       <label>A note for the couple (optional)<textarea id="r-msg" rows="3" placeholder="Your wishes…"></textarea></label>
       <p class="hint" id="r-hint"></p>
-      <a class="send" id="r-send" role="button" aria-disabled="true" tabindex="0" target="_blank" rel="noopener">SUBMIT RSVP</a>
+      <button type="button" class="send" id="r-send" aria-disabled="true">SUBMIT RSVP</button>
+      <p class="tiny" id="r-alt" hidden>Still not going through? <a id="r-alt-link" href="#" target="_blank" rel="noopener" style="color:inherit">Send it on Google Forms</a></p>
     </form>
     <div class="rsvp rsvp-done" id="rsvp-done" hidden>
       <div class="script" style="font-size:2.4rem;text-align:center">Thank you!</div>
@@ -802,8 +804,8 @@
   document.getElementById('scroll-cue').addEventListener('click', e=>{ e.preventDefault();
     const t=document.querySelector('.sec-break'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10, behavior:'smooth'}); });
 
-  // Countdown to the Engagement & Sangeet, 10 Mar 2027 7 PM IST
-  const target = new Date('2027-03-10T19:00:00+05:30').getTime();
+  // Countdown to the Engagement & Sangeet, 10 Mar 2027 6 PM IST
+  const target = new Date('2027-03-10T18:00:00+05:30').getTime();
   function tick(){
     let s = Math.max(0, Math.floor((target - Date.now())/1000));
     const d = Math.floor(s/86400); s%=86400;
@@ -841,11 +843,12 @@
       note: $('r-msg').value.trim()
     };
   }
-  function rsvpUrl(){
+  const FORM_URL = 'https://docs.google.com/forms/d/e/' + RSVP_FORM.id + '/formResponse';
+  function rsvpBody(){
     const d = rsvpData(); const q = new URLSearchParams();
     for(const k of ['name','phone','side','attending','guests','events','note']) if(RSVP_FORM[k]) q.append(RSVP_FORM[k], d[k]);
     q.append('submit','Submit');
-    return 'https://docs.google.com/forms/d/e/' + RSVP_FORM.id + '/formResponse?' + q.toString();
+    return q;
   }
   function problem(){
     const d = rsvpData();
@@ -856,23 +859,33 @@
     if(d.attending==='Yes' && !d.events) return ['Please pick at least one event.', null];
     return null;
   }
-  function updateRsvp(){
+  function updateRsvp(ev){
     $('r-yes-fields').style.display = val('r-att')==='yes' ? '' : 'none';
     const ok = FORM_READY && !problem();
-    if(ok){ $('r-send').href = rsvpUrl(); } else { $('r-send').removeAttribute('href'); }
     $('r-send').classList.toggle('disabled', !ok); $('r-send').setAttribute('aria-disabled', ok?'false':'true');
-    if(!problem()) $('r-hint').textContent='';
+    if(!(ev && ev.type==='change') && !problem()) $('r-hint').textContent='';
   }
   $('rsvp-form').addEventListener('input', updateRsvp);
   $('rsvp-form').addEventListener('change', updateRsvp);
   $('rsvp-form').addEventListener('submit', e=>e.preventDefault());
-  $('r-send').addEventListener('click', e=>{
+  let sending = false;
+  $('r-send').addEventListener('click', async ()=>{
+    if(sending) return;
     const pr = problem();
-    if(pr){ e.preventDefault(); $('r-hint').textContent=pr[0]; if(pr[1]) $(pr[1]).focus(); return; }
-    if(!FORM_READY){ e.preventDefault(); $('r-hint').textContent='RSVPs open soon — please check back shortly.'; return; }
-    const d = rsvpData();
-    remember({rsvp:{name:d.name, attending:d.attending}});
-    setTimeout(()=>{ showDone(d); toThanks(false); }, 300);
+    if(pr){ $('r-hint').textContent=pr[0]; if(pr[1]) $(pr[1]).focus(); return; }
+    if(!FORM_READY){ $('r-hint').textContent='RSVPs open soon — please check back shortly.'; return; }
+    const d = rsvpData(), body = rsvpBody(), btn = $('r-send');
+    sending = true; btn.classList.add('sending'); btn.textContent = 'SENDING…'; $('r-hint').textContent=''; $('r-alt').hidden = true;
+    const stop = window.AbortController ? new AbortController() : null, late = setTimeout(()=>stop&&stop.abort(), 20000);
+    try{
+      await fetch(FORM_URL, {method:'POST', mode:'no-cors', body, signal: stop?stop.signal:undefined});
+      if(document.activeElement) document.activeElement.blur();
+      showDone(d); toThanks(true);
+    }catch(err){
+      $('r-hint').textContent = "We couldn't send your RSVP. Please check your internet and tap Submit again.";
+      $('r-alt-link').href = FORM_URL + '?' + body.toString(); $('r-alt').hidden = false;
+    }
+    clearTimeout(late); sending = false; btn.classList.remove('sending'); btn.textContent = 'SUBMIT RSVP';
   });
   function toThanks(smooth){
     const el=$('rsvp-done'); const top=el.getBoundingClientRect().top+window.scrollY;
@@ -885,9 +898,9 @@
       ? `We can't wait to celebrate with you, ${d.name.split(' ')[0]}!`
       : `We'll miss you, ${d.name.split(' ')[0]} — thank you for letting us know.`;
   }
-  // Back on the invite after the Google tab: forget the bookmark once they're settled
+  // Back on the invite after another page: forget the bookmark once they're settled
   window.addEventListener('pageshow', ()=>{ setTimeout(forget, 1500); });
-  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && !document.body.classList.contains('guide-open')){ if(!$('rsvp-done').hidden) toThanks(false); setTimeout(forget, 1500); } });
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && !document.body.classList.contains('guide-open')){ setTimeout(forget, 1500); } });
   $('r-again').addEventListener('click', ()=>{ $('rsvp-done').hidden = true; $('rsvp-form').hidden = false; });
   $('r-cc').addEventListener('change',()=>{const o=$('r-cc').selectedOptions[0]; $('r-cc-show').textContent=o.dataset.flag+' '+o.value;});
   updateRsvp();
@@ -901,9 +914,9 @@
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitTitles);
   window.addEventListener('resize',fitTitles); window.addEventListener('load',fitTitles);
 
-  // Add to calendar: Apple devices get the .ics file, everyone else Google Calendar
+  // Add to calendar: Apple devices open this site's own .ics file on top of the invite, everyone else gets Google Calendar
   const EVENTS = {
-    'engagement-sangeet': {t:'Engagement & Sangeet — Jaishree & Aditya', d:'20270310T133000Z/20270310T173000Z', l:'Sapphire Hall, Ground Floor, Holiday Inn, Lucknow', x:'Dress code: Indo-Western / Cocktail Glam'},
+    'engagement-sangeet': {t:'Engagement & Sangeet — Jaishree & Aditya', d:'20270310T123000Z/20270310T173000Z', l:'Sapphire Hall, Ground Floor, Holiday Inn, Lucknow', x:'Dress code: Indo-Western / Cocktail Glam'},
     'haldi':   {t:'Haldi — Jaishree & Aditya', d:'20270311T033000Z/20270311T063000Z', l:'Sky 11 Rooftop, Terrace, Holiday Inn, Lucknow', x:'Dress code: green, white, pink, lavender or blue. Please do not wear yellow.'},
     'wedding': {t:'Wedding — Jaishree & Aditya', d:'20270311T113000Z/20270311T173000Z', l:'Aqua Lawn, 1st Floor, Holiday Inn, Lucknow', x:'Dress code: Royal Indian / Ethnic Elegance'}
   };
@@ -912,12 +925,9 @@
   document.querySelectorAll('a.cal').forEach(a=>{
     const e = EVENTS[a.dataset.cal];
     if(isApple){
-      const [st,en] = e.d.split('/');
-      const iso = v => v.replace(/(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z/,'$1-$2-$3T$4:$5:$6Z');
-      a.href = 'https://ics.agical.io/?subject=' + encodeURIComponent(e.t) + '&organizer=' + encodeURIComponent('Jaishree & Aditya') +
-               '&location=' + encodeURIComponent(e.l) + '&description=' + encodeURIComponent(e.x) +
-               '&dtstart=' + iso(st) + '&dtend=' + iso(en) + '&reminder=1440';
-      
+      a.href = 'calendar/' + a.dataset.cal + '.ics';
+      a.removeAttribute('target');            // same tab: the event sheet opens and closes over the invite
+      a.addEventListener('click', ()=>{ remember(); setTimeout(forget, 15000); });
     } else {
       a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.t) + '&dates=' + e.d + '&location=' + encodeURIComponent(e.l) + '&details=' + encodeURIComponent(e.x);
       

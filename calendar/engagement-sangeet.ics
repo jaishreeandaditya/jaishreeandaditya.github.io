@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jaishree and Aditya//Wedding Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:engagement-sangeet-2027@jaishree-aditya-invite
+DTSTAMP:20261225T000000Z
+DTSTART:20270310T123000Z
+DTEND:20270310T173000Z
+SUMMARY:Engagement & Sangeet — Jaishree & Aditya
+LOCATION:Sapphire Hall\, Ground Floor\, Holiday Inn\, Lucknow
+DESCRIPTION:Dress code: Indo-Western / Cocktail Glam
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Engagement & Sangeet — Jaishree & Aditya
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
