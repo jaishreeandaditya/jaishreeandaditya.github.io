@@ -377,7 +377,21 @@
   /* side timeline navigation */
   .side-nav{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:50;padding:6px 0;opacity:0;transition:opacity .6s}
   .side-nav.on{opacity:1}
-  body.guide-open .side-nav{opacity:0;pointer-events:none}
+  body.guide-open .side-nav{opacity:0}
+  /* only this slim strip over the dots can be tapped; the names beside them never catch a tap */
+  .side-nav,.side-nav li{pointer-events:none}
+  .sn-hit{position:absolute;right:0;top:-6px;bottom:-6px;width:30px;pointer-events:auto;cursor:pointer;z-index:2;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  body.guide-open .side-nav .sn-hit{pointer-events:none}
+  /* press, hold and slide: the section's name pops up beside the finger */
+  .sn-pill{position:absolute;right:-3px;top:-8px;bottom:-8px;width:30px;border-radius:18px;background:rgba(255,250,245,.9);box-shadow:0 6px 22px rgba(94,47,54,.2);opacity:0;transform:scale(.86);transition:opacity .2s,transform .28s cubic-bezier(.3,1.5,.5,1)}
+  .sn-pop{position:absolute;right:50px;top:0;white-space:nowrap;font-family:"Cinzel",serif;font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pearl);background:var(--ink);
+    padding:12px 18px;border-radius:26px;box-shadow:0 8px 26px rgba(94,47,54,.32);opacity:0;transform:translateY(-50%) translateX(14px) scale(.7);transform-origin:100% 50%;transition:opacity .16s,transform .26s cubic-bezier(.3,1.5,.5,1),top .16s ease-out}
+  .side-nav.scrub .sn-pill{opacity:1;transform:none}
+  .side-nav.scrub .sn-pop{opacity:1;transform:translateY(-50%)}
+  .side-nav.scrub .sn-fill{transition-duration:.12s}
+  .sn-dot i{transform-origin:50% 50%}
+  .side-nav.scrub li.near .sn-dot i{transform:scale(1.25)}
   .sn-track{position:absolute;right:9px;top:14px;bottom:14px;width:1.5px;background:rgba(180,138,90,.28);border-radius:2px}
   .sn-fill{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--gold),#8a6436);border-radius:2px;transition:height .35s ease}
   .side-nav ol{list-style:none;position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:0}
@@ -389,10 +403,9 @@
   .side-nav li.done .sn-dot i{background:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
   .side-nav li.active .sn-dot i{width:11px;height:11px;background:var(--ink);box-shadow:0 0 0 2px var(--pearl),0 0 0 3.5px var(--gold)}
   .side-nav li.active .sn-label{opacity:1;transform:none}
-  @media (hover:hover){.side-nav li:hover .sn-label{opacity:1;transform:none}}
   @media (max-width:999px){.side-nav{right:0}.sn-dot{width:18px}.sn-track{right:8.25px}.side-nav ol{gap:12px}
-    .side-nav li.active .sn-label{opacity:0;transform:translateX(6px)} .side-nav li.active.flash .sn-label{opacity:1;transform:none}}
-  @media (min-width:1000px){.side-nav{right:22px}.side-nav .sn-label{opacity:.75;transform:none;background:transparent;box-shadow:none}.side-nav li.active .sn-label{opacity:1;background:rgba(255,250,245,.92);box-shadow:0 2px 8px rgba(94,47,54,.12)}}
+    .side-nav li.active .sn-label{opacity:0;transform:translateX(6px)} .side-nav li.active.flash .sn-label{opacity:1;transform:none} .side-nav.scrub li.active .sn-label{opacity:0}}
+  @media (min-width:1000px){.side-nav:not([hidden]).on li{pointer-events:auto} body.guide-open .side-nav.on li{pointer-events:none!important} .sn-pop{display:none} .sn-hit{right:-5px} .sn-pill{right:-5px} .side-nav{right:22px}.side-nav .sn-label{opacity:.75;transform:none;background:transparent;box-shadow:none}.side-nav li.active .sn-label{opacity:1;background:rgba(255,250,245,.92);box-shadow:0 2px 8px rgba(94,47,54,.12)}}
   .count{gap:20px!important}
   .medal{width:62px!important;height:62px!important}
   .medal b{font-size:1.6rem!important}
@@ -441,8 +454,11 @@
   <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
 </button>
 <nav class="side-nav" id="side-nav" aria-label="Sections" hidden>
+  <div class="sn-pill" aria-hidden="true"></div>
   <div class="sn-track"><div class="sn-fill" id="sn-fill"></div></div>
   <ol id="sn-list"></ol>
+  <div class="sn-pop" id="sn-pop" aria-hidden="true"></div>
+  <div class="sn-hit" id="sn-hit"></div>
 </nav>
 <main>
 
@@ -971,14 +987,14 @@
   // Side timeline navigation
   (function(){
     const nav=document.getElementById('side-nav'), list=document.getElementById('sn-list'), fill=document.getElementById('sn-fill');
-    const secs=[...document.querySelectorAll('main [data-nav]')];
+    const secs=[...document.querySelectorAll('main [data-nav]')], goTo=[];
     secs.forEach((sec,i)=>{
       const li=document.createElement('li'); li.dataset.i=i;
       li.innerHTML='<span class="sn-label">'+sec.dataset.nav+'</span><span class="sn-dot"><i></i></span>';
       li.setAttribute('role','link'); li.setAttribute('aria-label','Go to '+sec.dataset.nav); li.tabIndex=0;
       const go=()=>{ document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
         const y=sec===secs[0]?0:sec.getBoundingClientRect().top+window.scrollY-8; window.scrollTo({top:y,behavior:'smooth'}); setActive(i); };
-      li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
+      goTo.push(go); li.addEventListener('click',go); li.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();} });
       list.appendChild(li);
     });
     const items=[...list.children];
@@ -989,12 +1005,32 @@
       const first=items[0].getBoundingClientRect(), cur=items[a].getBoundingClientRect();
       fill.style.height=Math.max(0,(cur.top+cur.height/2)-(first.top+first.height/2))+'px';
     }
+    let scrub=false;
     function update(){
+      if(scrub) return;
       const mid=window.innerHeight*0.4; let a=0;
       secs.forEach((sec,i)=>{ if(sec.getBoundingClientRect().top<=mid) a=i; });
       if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) a=secs.length-1;
       setActive(a);
     }
+    /* tap a dot to go there; press, hold and slide to run through the names, let go to open that section */
+    const hit=document.getElementById('sn-hit'), pop=document.getElementById('sn-pop');
+    let hold=0, from=null, pick=0, home=0, quiet=0;
+    const nearest=y=>{ let b=0, m=1e9; items.forEach((li,i)=>{ const q=li.getBoundingClientRect(), d=Math.abs(q.top+q.height/2-y); if(d<m){ m=d; b=i; } }); return b; };
+    function point(i,first){ if(!first&&i===pick) return; pick=i; const li=items[i]; pop.textContent=secs[i].dataset.nav;
+      pop.style.top=(li.getBoundingClientRect().top-nav.getBoundingClientRect().top+li.offsetHeight/2)+'px';
+      items.forEach((l,j)=>l.classList.toggle('near',Math.abs(j-i)===1)); setActive(i); if(navigator.vibrate) try{ navigator.vibrate(first?12:6); }catch(e){} }
+    function begin(y){ home=Math.max(0,last); scrub=true; nav.classList.add('scrub'); point(nearest(y),true); }
+    function finish(ok){ clearTimeout(hold); from=null; if(!scrub) return; scrub=false; quiet=Date.now(); nav.classList.remove('scrub'); items.forEach(l=>l.classList.remove('near')); if(ok&&pick!==home) goTo[pick](); else update(); }
+    hit.addEventListener('touchstart',e=>{ if(e.touches.length>1){ finish(false); return; } const t=e.touches[0]; from=[t.clientX,t.clientY]; clearTimeout(hold); hold=setTimeout(()=>{ if(from) begin(from[1]); },260); },{passive:true});
+    hit.addEventListener('touchmove',e=>{ const t=e.touches[0]; if(scrub){ if(e.cancelable) e.preventDefault(); point(nearest(t.clientY)); return; }
+      if(from){ if(Math.hypot(t.clientX-from[0],t.clientY-from[1])>10){ clearTimeout(hold); from=null; } else from[1]=t.clientY; } },{passive:false});   /* a quick swipe here still scrolls the page */
+    hit.addEventListener('touchend',e=>{ if(scrub&&e.cancelable) e.preventDefault(); finish(true); });
+    hit.addEventListener('touchcancel',()=>finish(false));
+    hit.addEventListener('contextmenu',e=>e.preventDefault());
+    hit.addEventListener('mousedown',e=>{ if(e.button||Date.now()-quiet<700) return; e.preventDefault(); const y0=e.clientY; let y=y0; hold=setTimeout(()=>begin(y),260);
+      const mv=q=>{ y=q.clientY; if(!scrub&&Math.abs(y-y0)>6){ clearTimeout(hold); begin(y); } else if(scrub) point(nearest(y)); }, up=()=>{ removeEventListener('mousemove',mv); removeEventListener('mouseup',up); finish(true); }; addEventListener('mousemove',mv); addEventListener('mouseup',up); });
+    hit.addEventListener('click',e=>{ if(Date.now()-quiet<700) return; goTo[nearest(e.clientY)](); });
     function show(){ nav.hidden=false; requestAnimationFrame(()=>{ nav.classList.add('on'); update(); }); }
     let raf=0; window.addEventListener('scroll',()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(update); },{passive:true});
     window.addEventListener('resize',update);
