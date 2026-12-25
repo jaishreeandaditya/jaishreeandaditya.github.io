@@ -1,11 +1,11 @@
 Wedding invitation - four websites, one set of pictures and music
 
 All events
-  Jaishree & Aditya   https://jaishreeandaditya.github.io/   (wedding 5 PM)
+  Jaishree & Aditya   https://jaishreeandaditya.github.io/   (wedding 5:30 PM)
   Aditya & Jaishree   https://jaishreeandaditya.github.io/aj/   (wedding 4:30 PM)
 
 Wedding only, 11 March (RSVPs are marked Wedding)
-  Jaishree & Aditya   https://jaishreeandaditya.github.io/jawedding/   (5 PM)
+  Jaishree & Aditya   https://jaishreeandaditya.github.io/jawedding/   (5:30 PM)
   Aditya & Jaishree   https://jaishreeandaditya.github.io/ajwedding/   (4:30 PM)
 
 All RSVPs go to the same Google Sheet.

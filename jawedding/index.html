@@ -365,7 +365,7 @@
       <div class="icon-live"><img loading="lazy" decoding="async" class="icon" src="../img/icon-wedding-havan.jpg" alt="Mandap with the sacred fire and swaying flowers"><canvas class="live" data-k="wedding" width="450" height="450" aria-hidden="true"></canvas></div>
       <h3>Wedding</h3>
       <div class="when">THURSDAY · 11 MARCH 2027</div>
-      <div class="time">5 PM onwards</div>
+      <div class="time">5:30 PM onwards</div>
       <div class="hall"><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#5e2f36"/><circle cx="12" cy="9" r="2.6" fill="#fffaf5"/></svg>Aqua Lawn · 1st Floor</div>
       <div class="where">Holiday Inn, Lucknow</div>
       <div class="btns">
@@ -521,8 +521,8 @@
   document.getElementById('scroll-cue').addEventListener('click', e=>{ e.preventDefault();
     const t=document.querySelector('.sec-break'); window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-10, behavior:'smooth'}); });
 
-  // Countdown to the wedding, 11 Mar 2027 5 PM IST
-  const target = new Date('2027-03-11T17:00:00+05:30').getTime();
+  // Countdown to the wedding, 11 Mar 2027 5:30 PM IST
+  const target = new Date('2027-03-11T17:30:00+05:30').getTime();
   /* the clock rests at zero through the celebrations, then says thank you two hours after the wedding ends (1 AM IST, 12 March) */
   const thanksAt = new Date('2027-03-12T01:00:00+05:30').getTime(); let thanked = false;
   function tick(){
@@ -636,7 +636,7 @@
 
   // Add to calendar: Apple devices open this site's own .ics file on top of the invite, everyone else gets Google Calendar
   const EVENTS = {
-    'wedding': {t:'Wedding — Jaishree & Aditya', d:'20270311T113000Z/20270311T173000Z', l:'Aqua Lawn, 1st Floor, Holiday Inn, Lucknow', x:'Dress code: Royal Indian / Ethnic Elegance'}
+    'wedding': {t:'Wedding — Jaishree & Aditya', d:'20270311T120000Z/20270311T173000Z', l:'Aqua Lawn, 1st Floor, Holiday Inn, Lucknow', x:'Dress code: Royal Indian / Ethnic Elegance'}
   };
   const ua = navigator.userAgent || '';
   const isApple = /iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua) && !/Android/.test(ua);
