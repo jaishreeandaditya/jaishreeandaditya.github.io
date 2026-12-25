@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jaishree & Aditya · 10–11 March 2027</title>
 <meta name="description" content="With the blessings of our families, we joyfully invite you to our wedding celebrations. Tap to open your invitation.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="theme-color" content="#e9c4be">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jaishree &amp; Aditya">
@@ -238,9 +239,9 @@
 
   /* stay-back teaser */
   section.stay{padding:0}
-  .stay-card{max-width:360px;margin:0 auto;padding:0;border-radius:16px;overflow:hidden;background:var(--pearl);box-shadow:0 0 0 1px var(--gold-soft),0 14px 34px rgba(94,47,54,.14)}
+  .stay-card{max-width:360px;margin:0 auto;padding:0;border-radius:16px;overflow:hidden;background:var(--pearl);box-shadow:0 0 0 1px rgba(180,138,90,.3),0 16px 36px rgba(94,47,54,.1)}
   .stay-pic{display:block;position:relative} .stay-pic img{display:block;width:100%;height:auto}
-  .stay-pic canvas{position:absolute;left:83.333%;top:25%;width:15.741%;height:37.5%;pointer-events:none}
+  .stay-pic canvas{position:absolute;left:69.444%;top:31.25%;width:18.519%;height:28.75%;pointer-events:none}
   .stay-body{padding:22px 20px 24px}
   .stay-card h3{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;letter-spacing:.01em;font-size:1.9rem;line-height:1.15;margin:6px 0 6px}
   .stay-card p{font-size:1.05rem;font-style:italic;color:var(--ink-soft);line-height:1.45}
@@ -537,9 +538,10 @@
   <!-- ================= COUNTDOWN ================= -->
   <div class="sec-break" aria-hidden="true"><svg viewBox="0 0 260 30"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient><linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient></defs><path d="M0 15 H98" stroke="url(#fl)" stroke-width=".9"/><path d="M162 15 H260" stroke="url(#fr)" stroke-width=".9"/><path d="M104 15 C110 8 118 8 121 15 C118 22 110 22 104 15Z" fill="#c99a98"/><path d="M156 15 C150 8 142 8 139 15 C142 22 150 22 156 15Z" fill="#c99a98"/><circle cx="100" cy="15" r="1.6" fill="#b48a5a"/><circle cx="160" cy="15" r="1.6" fill="#b48a5a"/><path d="M130 4 L141 15 L130 26 L119 15Z" fill="#5e2f36"/><path d="M130 9 L136 15 L130 21 L124 15Z" fill="#fffaf5"/><circle cx="130" cy="15" r="2.2" fill="#b48a5a"/></svg></div>
   <section class="reveal" id="s-countdown" data-nav="Countdown">
-    <div class="caps">Counting down</div>
-    <h2>Until the Celebrations</h2>
-    <div class="count">
+    <div class="caps" id="cd-cap">Counting down</div>
+    <h2 id="cd-head">Until the Celebrations</h2>
+    <p id="cd-thanks" style="max-width:270px;margin:10px auto 0;font-style:italic;text-wrap:balance" hidden>For celebrating with us, and for all your love and blessings.</p>
+    <div class="count" id="cd-row">
       <div class="medal"><b id="cd-d">–</b><small>DAYS</small></div>
       <div class="medal"><b id="cd-h">–</b><small>HOURS</small></div>
       <div class="medal"><b id="cd-m">–</b><small>MINUTES</small></div>
@@ -733,7 +735,7 @@
   <div class="sec-break" aria-hidden="true"><svg viewBox="0 0 260 30"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient><linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient></defs><path d="M0 15 H98" stroke="url(#fl)" stroke-width=".9"/><path d="M162 15 H260" stroke="url(#fr)" stroke-width=".9"/><path d="M104 15 C110 8 118 8 121 15 C118 22 110 22 104 15Z" fill="#c99a98"/><path d="M156 15 C150 8 142 8 139 15 C142 22 150 22 156 15Z" fill="#c99a98"/><circle cx="100" cy="15" r="1.6" fill="#b48a5a"/><circle cx="160" cy="15" r="1.6" fill="#b48a5a"/><path d="M130 4 L141 15 L130 26 L119 15Z" fill="#5e2f36"/><path d="M130 9 L136 15 L130 21 L124 15Z" fill="#fffaf5"/><circle cx="130" cy="15" r="2.2" fill="#b48a5a"/></svg></div>
   <section class="reveal stay" id="s-weekend" data-nav="Weekend">
     <div class="stay-card">
-      <a class="stay-pic" href="#lucknow" aria-label="Open our Lucknow guide"><img loading="lazy" decoding="async" src="img/lucknow-feast.jpg" width="1080" height="640" alt="Embroidered galawati kebabs, basket chaat and steaming chai in front of the Bara Imambara, Lucknow"><canvas id="steam" width="340" height="480" aria-hidden="true"></canvas></a>
+      <a class="stay-pic" href="#lucknow" aria-label="Open our Lucknow guide"><img loading="lazy" decoding="async" src="img/lucknow-table.jpg" width="1080" height="800" alt="Embroidered galawati kebabs, basket chaat and steaming chai in front of the Bara Imambara, Lucknow"><canvas id="steam" width="400" height="460" aria-hidden="true"></canvas></a>
       <div class="stay-body">
       <div class="caps">Staying back for the weekend?</div>
       <h3>The Jaishree &amp; Aditya Edit</h3>
@@ -859,7 +861,11 @@
 
   // Countdown to the Engagement & Sangeet, 10 Mar 2027 6 PM IST
   const target = new Date('2027-03-10T18:00:00+05:30').getTime();
+  /* the clock rests at zero through the celebrations, then says thank you two hours after the wedding ends (1 AM IST, 12 March) */
+  const thanksAt = new Date('2027-03-12T01:00:00+05:30').getTime(); let thanked = false;
   function tick(){
+    if(thanked) return;
+    if(Date.now() >= thanksAt){ thanked = true; const g=i=>document.getElementById(i); g('cd-cap').textContent='With love & gratitude'; g('cd-head').textContent='Thank you'; g('cd-thanks').hidden=false; g('cd-row').style.display='none'; g('cd-cap').closest('[data-nav]').dataset.nav='Thank you'; return; }
     let s = Math.max(0, Math.floor((target - Date.now())/1000));
     const d = Math.floor(s/86400); s%=86400;
     const h = Math.floor(s/3600); s%=3600;
@@ -1107,20 +1113,28 @@
     window.addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>step(false)); },{passive:true});
   })();
 
+  /* Slow phones only. If drawing cannot keep up for a second or so, PACE.lv rises (1, then 2) and the pictures below draw a lighter version.
+     A phone that keeps up stays at 0 and sees the full quality; a fast phone in battery saver (steady 30 a second, little work) also stays at 0. */
+  const PACE=(()=>{ let lv=0, last=0, bad=0, n=0, cost=0, acc=0; const subs=[];
+    return { get lv(){ return lv; }, on(f){ subs.push(f); }, spent(t0){ acc+=performance.now()-t0; },
+      frame(ms){ if(ms===last) return; const gap=ms-last; last=ms; cost+=(acc-cost)*.12; acc=0; if(gap<=0||gap>400){ n=0; bad=0; return; }
+        n++; bad+=((gap>42||(gap>24&&cost>7)?1:0)-bad)*.07; if(lv<2&&n>30&&bad>.6){ lv++; n=0; bad=0; subs.forEach(f=>f(lv)); } } }; })();
+
   /* mirror ball: tiles turn through the light and colours of the original embroidery */
   (function(){
     const cv=[...document.querySelectorAll('canvas.ball')]; if(!cv.length) return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const E='ddbcb0e1c2b7e0c4bad8beb3d5bdb4d4c2bacdbcb4d3beb4d9bfb5d9b8addbb9aee1beb5e0c0b4dfc7bcddc9c1ddcbc3d8c3b9c9b1a4bba69bc6aea1ccb2a4c9aa9dd1b0a5dcbbb1e0c7bde0d1cbe7dedbe9e2dfe6dbd7d3bfb5bfa597bda290b89f8fb09689bc9d92d0aea3dac4bce1d4d0ece6e4ede8e6ebe6e3dfd5cfc1aea2b7a293ae9888a3887bb39588c3a093d3beb8e1d4d1ede8e5eee9e6ebe5e1dccbbfc8b8abb9a899b39b88ab8e7cb39383ba9888cdb9b3e4d9d6ede7e4e9ddd4dccec7cdbbb0c5b4a9bca898b09580aa8d77ba9985b79482c7aba1d7c5bddcd0c9dbc4b4d2baacac988fb3988ca98d7d997d69a48877c0a495b89585c7aa9bb39c92c6b5acc0a595c5a696967d739b786a9a786590735e9c806dbda393b29281c5a393bc9f92baa093ae9080bb978a98796f8a695c9474629c806ca07f6aa98674a17b69cda79ccba99bbc9b8ab49181bb9386a283788a695c927366a98e80aa8573a17a69a37a6cddb3aecda69cc4a394bea092bb988ab3978ea07f73a17d6fab8576a47b6ba17465bb9387d5a6a3d3aca7caa89ebb9b90b39487b19389af9187a580739b7061a67668c39385ca9d90', env=[]; for(let i=0;i<144;i++) env.push([0,2,4].map(o=>parseInt(E.substr(i*6+o,2),16)));
     let sd=7; const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
-    const N=216, R=N/2-1, ROWS=15, TAU=Math.PI*2, off=document.createElement('canvas'); off.width=off.height=N;
-    const ox=off.getContext('2d'), im=ox.createImageData(N,N), D=im.data;
+    let N=216, R=N/2-1; const ROWS=15, TAU=Math.PI*2, off=document.createElement('canvas'); off.width=off.height=N;
+    const ox=off.getContext('2d'); let im=ox.createImageData(N,N), D=im.data;
     const row=[]; for(let i=0;i<ROWS;i++){ const la=(i+.5)/ROWS*Math.PI-Math.PI/2, n=Math.max(6,Math.round(32*Math.cos(la))), t=[];
       for(let j=0;j<n;j++) t.push({a:(rnd()-.5)*.34,b:(rnd()-.5)*.34,k:rnd(),h:rnd(),c:[0,0,0]}); row.push({la,n,t,sh:rnd()}); }
     /* where each pixel sits on the ball */
-    const px=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const X=(x-N/2+.5)/R, Y=(y-N/2+.5)/R, q=X*X+Y*Y; if(q>1) continue;
+    let px; const place=()=>{ px=[]; for(let y=0;y<N;y++) for(let x=0;x<N;x++){ const X=(x-N/2+.5)/R, Y=(y-N/2+.5)/R, q=X*X+Y*Y; if(q>1) continue;
       const Y2=Math.max(-.999,Math.min(.999,Y*(1+.16*X*X))), la=Math.asin(Y2), cw=Math.sqrt(Math.max(1e-4,1-Y*Y)), lo=Math.asin(Math.max(-1,Math.min(1,X/cw)));
-      const f=(la/Math.PI+.5)*ROWS, i=Math.min(ROWS-1,f|0); px.push({o:(y*N+x)*4,i,fv:Math.min(f-i,1-f+i),lo,z:Math.sqrt(1-q),e:Math.min(1,(1-Math.sqrt(q))*R/1.6)}); }
+      const f=(la/Math.PI+.5)*ROWS, i=Math.min(ROWS-1,f|0); px.push({o:(y*N+x)*4,i,fv:Math.min(f-i,1-f+i),lo,z:Math.sqrt(1-q),e:Math.min(1,(1-Math.sqrt(q))*R/1.6)}); } }; place();
+    PACE.on(lv=>{ N=lv>1?116:150; R=N/2-1; off.width=off.height=N; im=ox.createImageData(N,N); D=im.data; place(); const w=lv>1?300:360; cv.forEach(c=>{ if(c.width>w) c.width=c.height=w; }); });
     const tint=[[255,255,255],[236,205,178],[214,196,176],[150,118,100],[92,68,62],[226,226,224],[240,190,180]];
     const L=[[-.42,-.50,.76,1],[.62,.30,.72,.8],[.15,-.72,.67,.55],[-.70,.32,.64,.5]];
     let glints=[];
@@ -1151,8 +1165,8 @@
       g.imageSmoothingQuality='high'; g.drawImage(off,cx-r,cy-r,2*r,2*r);
       glints.sort((a,b)=>b[2]-a[2]).slice(0,5).forEach(q=>{ const tw=.55+.45*Math.sin(ms/170+q[3]*20); star(g,cx+q[0]*r,cy+q[1]*r,(19+q[3]*20)*k,Math.max(0,Math.min(1,(q[2]-.6)/.35))*tw); }); }
     const on=new Set(); let run=false, prev=0;
-    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(ms-prev<32) return; prev=ms;
-      const rot=ms/1000*.42; ball(rot); on.forEach(c=>paint(c,rot,ms)); }
+    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); PACE.frame(ms); if(ms-prev<(PACE.lv>1?46:32)) return; prev=ms; const t0=performance.now();
+      const rot=ms/1000*.42; ball(rot); on.forEach(c=>paint(c,rot,ms)); PACE.spent(t0); }
     const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; requestAnimationFrame(loop); } };
     if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target)); go(); },{rootMargin:'60px'}); cv.forEach(c=>io.observe(c)); }
     else { cv.forEach(c=>on.add(c)); go(); }
@@ -1182,7 +1196,7 @@
       q.setTransform(1,0,0,1,0,0); q.globalCompositeOperation='destination-in'; q.drawImage(pt,m[0],m[1],m[2],m[3],0,0,m[2]*k,m[3]*k);
       g.setTransform(1,0,0,1,0,0); g.imageSmoothingQuality='high'; g.drawImage(bowl,0,0,c.width,c.height); g.drawImage(o,m[4]*k,m[5]*k);
       [[H.a,ta,[349,184],A],[H.b,tb,[375,201],B]].forEach(([s,e,tip,v],i)=>{ const dx=e[0]-tip[0], r=(-dx*.30-3+v[1]*2)*Math.PI/180;
-        g.setTransform(k,0,0,k,0,0); g.translate(e[0],e[1]+2); g.rotate(r); g.shadowColor='rgba(94,47,54,.35)'; g.shadowBlur=5*k; g.shadowOffsetX=3*k; g.shadowOffsetY=4*k; g.drawImage(pt,s[0],s[1],s[2],s[3],s[4]-tip[0],s[5]-tip[1],s[2],s[3]); g.shadowColor='transparent';
+        g.setTransform(k,0,0,k,0,0); g.translate(e[0],e[1]+2); g.rotate(r); g.shadowColor=PACE.lv?'transparent':'rgba(94,47,54,.35)'; g.shadowBlur=PACE.lv?0:5*k; g.shadowOffsetX=3*k; g.shadowOffsetY=4*k; g.drawImage(pt,s[0],s[1],s[2],s[3],s[4]-tip[0],s[5]-tip[1],s[2],s[3]); g.shadowColor='transparent';
         g.setTransform(k,0,0,k,0,0); for(let n=0;n<5;n++) grain(g,pt,(n*13+i*7)%75,e[0]-10+n*5,e[1]+4+(n%2)*2.5,.62); });
     }
     const CL=[[104,80,88,66,0],[291,71,98,54,1.7],[490,80,95,66,3.1],[84,497,70,60,4.2],[519,497,68,60,5.4]];
@@ -1207,7 +1221,8 @@
       CL.forEach((e,i)=>{ const a=Math.sin(t*1.5+e[4])*gust*1.7*Math.PI/180, x=Math.sin(t*1.5+e[4]+.5)*2.6*gust; g.setTransform(k,0,0,k,0,0); g.translate(e[0]+x,e[1]); g.rotate(a); g.drawImage(clip[i],-e[2],-e[3]); });
     }
     const draw={haldi,wedding,pheras}, on=new Set(); let run=false, prev=0;
-    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(ms-prev<30) return; prev=ms; on.forEach(c=>{ const k=c.dataset.k; if(art[k]&&art[k].ok) draw[k](c,ms/1000); }); }
+    function loop(ms){ if(!on.size||document.hidden){ run=false; return; } requestAnimationFrame(loop); PACE.frame(ms); if(ms-prev<(PACE.lv>1?46:30)) return; prev=ms; const t0=performance.now(); on.forEach(c=>{ const k=c.dataset.k; if(art[k]&&art[k].ok) draw[k](c,ms/1000); }); PACE.spent(t0); }
+    PACE.on(lv=>cv.forEach(c=>{ const w=lv>1?300:360; if(c.width>w){ c.width=c.height=w; c._o=null; } }));
     const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; requestAnimationFrame(loop); } }, add=c=>{ load(c.dataset.k); on.add(c); };
     if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?add(e.target):on.delete(e.target)); go(); },{rootMargin:'160px'}); cv.forEach(c=>io.observe(c)); }
     else { cv.forEach(add); go(); }
@@ -1280,24 +1295,24 @@
   (function(){
     const cv=document.getElementById('steam'); if(!cv) return;
     if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const P=[[[946.7,376.5,5.2],[947.2,364.4,7.3],[947.2,354.0,9.4],[942.5,340.9,14.6],[936.8,327.8,17.8],[936.8,314.8,18.8],[940.9,301.7,22.0],[951.4,289.7,24.1],[959.2,278.2,19.9],[960.3,267.7,15.7],[956.6,254.6,12.6],[950.4,245.2,10.5],[938.9,240.0,7.3]],[[965.0,311.6,8.4],[968.7,301.7,14.6],[979.1,291.2,22.0],[994.8,282.4,25.1],[1007.9,267.7,22.0],[1011.5,252.0,16.7],[1007.9,236.3,14.6],[1004.2,223.3,12.6],[1007.9,212.8,12.6],[1015.7,203.4,9.4],[1023.5,198.2,6.3]],[[976.0,366.0,7.3],[974.4,351.4,10.5],[973.9,335.7,12.6],[979.1,320.0,15.7],[992.2,304.3,18.8],[1007.9,293.9,16.7],[1023.5,283.4,16.7],[1030.3,270.3,14.6],[1030.3,257.3,12.6],[1025.1,246.8,9.4],[1018.8,242.6,6.3]]], g=cv.getContext('2d'), TAU=Math.PI*2, bg=new Image(); let ok=false, on=false, run=false, prev=0;
+    const P=[[[946.7,376.5,5.2],[947.2,364.4,7.3],[947.2,354.0,9.4],[942.5,340.9,14.6],[936.8,327.8,17.8],[936.8,314.8,18.8],[940.9,301.7,22.0],[951.4,289.7,24.1],[959.2,278.2,19.9],[960.3,267.7,15.7],[956.6,254.6,12.6],[950.4,245.2,10.5],[938.9,240.0,7.3]],[[965.0,311.6,8.4],[968.7,301.7,14.6],[979.1,291.2,22.0],[994.8,282.4,25.1],[1007.9,267.7,22.0],[1011.5,252.0,16.7],[1007.9,236.3,14.6],[1004.2,223.3,12.6],[1007.9,212.8,12.6],[1015.7,203.4,9.4],[1023.5,198.2,6.3]],[[976.0,366.0,7.3],[974.4,351.4,10.5],[973.9,335.7,12.6],[979.1,320.0,15.7],[992.2,304.3,18.8],[1007.9,293.9,16.7],[1023.5,283.4,16.7],[1030.3,270.3,14.6],[1030.3,257.3,12.6],[1025.1,246.8,9.4],[1018.8,242.6,6.3]]], g=cv.getContext('2d'), TAU=Math.PI*2; let on=false, run=false, prev=0;
     /* smooth centre line of each curl, from the cup upwards */
     const curls=P.map((p,n)=>{ const q=[], N=34, at=(k,c)=>p[Math.max(0,Math.min(p.length-1,k))][c];
       for(let i=0;i<=N;i++){ const f=i/N*(p.length-1), a=Math.min(p.length-2,f|0), t=f-a, cr=c=>{ const A=at(a-1,c),B=at(a,c),C=at(a+1,c),D=at(a+2,c); return .5*(2*B+(C-A)*t+(2*A-5*B+4*C-D)*t*t+(3*B-A-3*C+D)*t*t*t); }; q.push([cr(0),cr(1),cr(2)]); }
       return {q,N,f:n*2.1,top:q[N][1],bot:q[0][1]}; });
-    function draw(t){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.drawImage(bg,0,0,cv.width,cv.height); g.setTransform(2,0,0,2,-1800,-320); g.lineCap='round'; g.lineJoin='round';
+    function draw(t){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.setTransform(1.7,0,0,1.7,2*(849-750)-1.7*962,2*(464-250)-1.7*372); g.lineCap='round'; g.lineJoin='round';
       for(const c of curls){ const rise=1-(t*.17+c.f*.3)%1;
         const gr=g.createLinearGradient(0,c.bot,0,c.top), sh=g.createLinearGradient(0,c.bot,0,c.top);
         for(let i=0;i<=12;i++){ const u=i/12, puff=.5+.5*Math.sin((u*1.15-t*.20)*TAU+c.f), e=Math.min(1,u*7)*Math.pow(1-u,.6)*(.55+.45*puff); gr.addColorStop(u,'rgba(255,253,249,'+(e*.92).toFixed(3)+')'); sh.addColorStop(u,'rgba(150,118,108,'+(e*.30).toFixed(3)+')'); }
-        for(const [st,lw,dx,al] of [[sh,1.5,.7,1],[gr,5.5,0,.13],[gr,1.05,0,1]]){ g.strokeStyle=st; g.lineWidth=lw; g.globalAlpha=al;
-          for(let k=0;k<13;k++){ const s=k/6-1; g.beginPath();
+        for(const [st,lw,dx,al] of PACE.lv?[[gr,5.5,0,.2],[gr,1.15,0,1]]:[[sh,1.5,.7,1],[gr,5.5,0,.13],[gr,1.05,0,1]]){ const T=PACE.lv?(lw>5?4:7):13; g.strokeStyle=st; g.lineWidth=lw; g.globalAlpha=al;
+          for(let k=0;k<T;k++){ const s=k*2/(T-1)-1; g.beginPath();
             for(let i=0;i<=c.N;i++){ const u=i/c.N, p=c.q[i], amp=9.5*Math.pow(u,1.15), sway=Math.sin((u*1.05-t*.23)*TAU+c.f)*amp+Math.sin((u*2.2-t*.37)*TAU+c.f*1.7)*amp*.32;
               const w=p[2]*.5*(1+.22*Math.sin((u*1.6-t*.25)*TAU+c.f)), wv=s*.82+.30*Math.sin(u*8.5+s*3.6-t*1.5+c.f), x=p[0]+sway+wv*w+dx, y=p[1]-2.5*Math.sin((u-t*.2)*TAU+c.f)*u; i?g.lineTo(x,y):g.moveTo(x,y); }
             g.stroke(); } } } g.globalAlpha=1;
     }
-    function loop(ms){ if(!on||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(!ok||ms-prev<30) return; prev=ms; draw(ms/1000); }
-    const go=()=>{ if(on&&!run&&!document.hidden){ run=true; requestAnimationFrame(loop); } }, need=()=>{ if(!bg.src){ bg.onload=()=>{ ok=true; }; bg.src=cv.previousElementSibling.getAttribute('src').replace('lucknow-feast.jpg','lucknow-steam.webp'); } };
-    if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ on=e.isIntersecting; if(on) need(); go(); }),{rootMargin:'160px'}).observe(cv); else { on=true; need(); go(); }
+    function loop(ms){ if(!on||document.hidden){ run=false; return; } requestAnimationFrame(loop); PACE.frame(ms); if(ms-prev<(PACE.lv?46:30)) return; prev=ms; const t0=performance.now(); draw(ms/1000); PACE.spent(t0); }
+    const go=()=>{ if(on&&!run&&!document.hidden){ run=true; requestAnimationFrame(loop); } };
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ on=e.isIntersecting; go(); }),{rootMargin:'160px'}).observe(cv); else { on=true; go(); }
     document.addEventListener('visibilitychange',go);
   })();
 
