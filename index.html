@@ -238,7 +238,10 @@
 
   /* stay-back teaser */
   section.stay{padding:0}
-  .stay-card{max-width:360px;margin:0 auto;padding:20px 22px 22px;border-radius:16px;border:1px dashed var(--gold);background:rgba(255,250,245,.55)}
+  .stay-card{max-width:360px;margin:0 auto;padding:0;border-radius:16px;overflow:hidden;background:var(--pearl);box-shadow:0 0 0 1px var(--gold-soft),0 14px 34px rgba(94,47,54,.14)}
+  .stay-pic{display:block;position:relative} .stay-pic img{display:block;width:100%;height:auto}
+  .stay-pic canvas{position:absolute;left:83.333%;top:25%;width:15.741%;height:37.5%;pointer-events:none}
+  .stay-body{padding:22px 20px 24px}
   .stay-card h3{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;letter-spacing:.01em;font-size:1.9rem;line-height:1.15;margin:6px 0 6px}
   .stay-card p{font-size:1.05rem;font-style:italic;color:var(--ink-soft);line-height:1.45}
   .stay-btn{display:inline-block;margin-top:14px;font-family:"Cinzel",serif;font-size:.64rem;letter-spacing:.16em;color:var(--pearl);background:var(--ink);text-decoration:none;padding:11px 18px;border-radius:30px}
@@ -730,10 +733,13 @@
   <div class="sec-break" aria-hidden="true"><svg viewBox="0 0 260 30"><defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient><linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="#b48a5a" stop-opacity="0"/><stop offset="1" stop-color="#b48a5a"/></linearGradient></defs><path d="M0 15 H98" stroke="url(#fl)" stroke-width=".9"/><path d="M162 15 H260" stroke="url(#fr)" stroke-width=".9"/><path d="M104 15 C110 8 118 8 121 15 C118 22 110 22 104 15Z" fill="#c99a98"/><path d="M156 15 C150 8 142 8 139 15 C142 22 150 22 156 15Z" fill="#c99a98"/><circle cx="100" cy="15" r="1.6" fill="#b48a5a"/><circle cx="160" cy="15" r="1.6" fill="#b48a5a"/><path d="M130 4 L141 15 L130 26 L119 15Z" fill="#5e2f36"/><path d="M130 9 L136 15 L130 21 L124 15Z" fill="#fffaf5"/><circle cx="130" cy="15" r="2.2" fill="#b48a5a"/></svg></div>
   <section class="reveal stay" id="s-weekend" data-nav="Weekend">
     <div class="stay-card">
-      <div class="caps">Staying back for the weekend in Lucknow?</div>
+      <a class="stay-pic" href="#lucknow" aria-label="Open our Lucknow guide"><img loading="lazy" decoding="async" src="img/lucknow-feast.jpg" width="1080" height="640" alt="Embroidered galawati kebabs, basket chaat and steaming chai in front of the Bara Imambara, Lucknow"><canvas id="steam" width="340" height="480" aria-hidden="true"></canvas></a>
+      <div class="stay-body">
+      <div class="caps">Staying back for the weekend?</div>
       <h3>The Jaishree &amp; Aditya Edit</h3>
       <p>Taking Friday off? We won't tell your boss. Here's our cheat sheet to kebabs, chaat &amp; Nawabi landmarks.</p>
       <a class="stay-btn" href="#lucknow">OPEN OUR LUCKNOW GUIDE →</a>
+      </div>
     </div>
   </section>
 
@@ -1267,6 +1273,31 @@
     const go=()=>{ if(!run&&on.size&&!document.hidden){ run=true; prev=performance.now(); lastY=window.scrollY; requestAnimationFrame(loop); } };
     if('IntersectionObserver' in window){ const near=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) load(all[box.indexOf(e.target)]); }),{rootMargin:'900px'}), io=new IntersectionObserver(es=>{ es.forEach(e=>{ const o=all[box.indexOf(e.target)]; e.isIntersecting?on.add(o):on.delete(o); }); go(); },{rootMargin:'80px'}); box.forEach(b=>{ near.observe(b); io.observe(b); }); }
     else { all.forEach(o=>{ load(o); on.add(o); }); go(); }
+    document.addEventListener('visibilitychange',go);
+  })();
+
+  /* steam from the chai: fine stitched threads that rise and drift */
+  (function(){
+    const cv=document.getElementById('steam'); if(!cv) return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const P=[[[946.7,376.5,5.2],[947.2,364.4,7.3],[947.2,354.0,9.4],[942.5,340.9,14.6],[936.8,327.8,17.8],[936.8,314.8,18.8],[940.9,301.7,22.0],[951.4,289.7,24.1],[959.2,278.2,19.9],[960.3,267.7,15.7],[956.6,254.6,12.6],[950.4,245.2,10.5],[938.9,240.0,7.3]],[[965.0,311.6,8.4],[968.7,301.7,14.6],[979.1,291.2,22.0],[994.8,282.4,25.1],[1007.9,267.7,22.0],[1011.5,252.0,16.7],[1007.9,236.3,14.6],[1004.2,223.3,12.6],[1007.9,212.8,12.6],[1015.7,203.4,9.4],[1023.5,198.2,6.3]],[[976.0,366.0,7.3],[974.4,351.4,10.5],[973.9,335.7,12.6],[979.1,320.0,15.7],[992.2,304.3,18.8],[1007.9,293.9,16.7],[1023.5,283.4,16.7],[1030.3,270.3,14.6],[1030.3,257.3,12.6],[1025.1,246.8,9.4],[1018.8,242.6,6.3]]], g=cv.getContext('2d'), TAU=Math.PI*2, bg=new Image(); let ok=false, on=false, run=false, prev=0;
+    /* smooth centre line of each curl, from the cup upwards */
+    const curls=P.map((p,n)=>{ const q=[], N=34, at=(k,c)=>p[Math.max(0,Math.min(p.length-1,k))][c];
+      for(let i=0;i<=N;i++){ const f=i/N*(p.length-1), a=Math.min(p.length-2,f|0), t=f-a, cr=c=>{ const A=at(a-1,c),B=at(a,c),C=at(a+1,c),D=at(a+2,c); return .5*(2*B+(C-A)*t+(2*A-5*B+4*C-D)*t*t+(3*B-A-3*C+D)*t*t*t); }; q.push([cr(0),cr(1),cr(2)]); }
+      return {q,N,f:n*2.1,top:q[N][1],bot:q[0][1]}; });
+    function draw(t){ g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,cv.width,cv.height); g.drawImage(bg,0,0,cv.width,cv.height); g.setTransform(2,0,0,2,-1800,-320); g.lineCap='round'; g.lineJoin='round';
+      for(const c of curls){ const rise=1-(t*.17+c.f*.3)%1;
+        const gr=g.createLinearGradient(0,c.bot,0,c.top), sh=g.createLinearGradient(0,c.bot,0,c.top);
+        for(let i=0;i<=12;i++){ const u=i/12, puff=.5+.5*Math.sin((u*1.15-t*.20)*TAU+c.f), e=Math.min(1,u*7)*Math.pow(1-u,.6)*(.55+.45*puff); gr.addColorStop(u,'rgba(255,253,249,'+(e*.92).toFixed(3)+')'); sh.addColorStop(u,'rgba(150,118,108,'+(e*.30).toFixed(3)+')'); }
+        for(const [st,lw,dx,al] of [[sh,1.5,.7,1],[gr,5.5,0,.13],[gr,1.05,0,1]]){ g.strokeStyle=st; g.lineWidth=lw; g.globalAlpha=al;
+          for(let k=0;k<13;k++){ const s=k/6-1; g.beginPath();
+            for(let i=0;i<=c.N;i++){ const u=i/c.N, p=c.q[i], amp=9.5*Math.pow(u,1.15), sway=Math.sin((u*1.05-t*.23)*TAU+c.f)*amp+Math.sin((u*2.2-t*.37)*TAU+c.f*1.7)*amp*.32;
+              const w=p[2]*.5*(1+.22*Math.sin((u*1.6-t*.25)*TAU+c.f)), wv=s*.82+.30*Math.sin(u*8.5+s*3.6-t*1.5+c.f), x=p[0]+sway+wv*w+dx, y=p[1]-2.5*Math.sin((u-t*.2)*TAU+c.f)*u; i?g.lineTo(x,y):g.moveTo(x,y); }
+            g.stroke(); } } } g.globalAlpha=1;
+    }
+    function loop(ms){ if(!on||document.hidden){ run=false; return; } requestAnimationFrame(loop); if(!ok||ms-prev<30) return; prev=ms; draw(ms/1000); }
+    const go=()=>{ if(on&&!run&&!document.hidden){ run=true; requestAnimationFrame(loop); } }, need=()=>{ if(!bg.src){ bg.onload=()=>{ ok=true; }; bg.src=cv.previousElementSibling.getAttribute('src').replace('lucknow-feast.jpg','lucknow-steam.webp'); } };
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ on=e.isIntersecting; if(on) need(); go(); }),{rootMargin:'160px'}).observe(cv); else { on=true; need(); go(); }
     document.addEventListener('visibilitychange',go);
   })();
 
