@@ -1,14 +1,15 @@
-Wedding invitation website - two versions, one RSVP sheet
+Wedding invitation - four websites, one set of pictures and music
 
-index.html      Jaishree & Aditya   -> yoursite/
-aj/index.html   Aditya & Jaishree   -> yoursite/aj/
-img/, audio/    shared by both. Do not rename or move the folders.
-calendar/       Add to Calendar files for iPhone, iPad and Mac (aj/ has its own).
-calendar/       Add to Calendar files for iPhone, iPad and Mac (aj/ has its own).
-calendar/       Add to Calendar files for iPhone, iPad and Mac (aj/ has its own).
+All events
+  Jaishree & Aditya   https://jaishreeandaditya.github.io/   (wedding 5 PM)
+  Aditya & Jaishree   https://jaishreeandaditya.github.io/aj/   (wedding 4:30 PM)
 
-Upload to GitHub: unzip, open the folder, select everything INSIDE it,
-drag it onto Add file > Upload files, then Commit changes.
+Wedding only, 11 March (RSVPs are marked Wedding)
+  Jaishree & Aditya   https://jaishreeandaditya.github.io/jawedding/   (5 PM)
+  Aditya & Jaishree   https://jaishreeandaditya.github.io/ajwedding/   (4:30 PM)
 
-Any wording or timing change must be made in both index.html files,
-and event times also in both calendar folders.
+All RSVPs go to the same Google Sheet.
+img/, audio/ and the calendar folders are shared. Do not rename or move any folder.
+
+To upload: unzip, open the folder, select everything INSIDE it,
+drag it onto Add file > Upload files on GitHub, then Commit changes.
